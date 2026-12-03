@@ -48,8 +48,22 @@ main.conteudo{max-width:1100px;margin:0 auto;padding:1.5rem 1.25rem}
 .en-card{border:1px solid var(--borda,#d9dee6);border-radius:12px;padding:1rem}
 .en-card b{font-size:1.6rem;display:block}
 .en-grande{font-size:1.15rem;padding:.9rem 2rem}
+.en-rev{display:inline-block;padding:.05rem .5rem;border-radius:999px;font-size:.78rem;font-weight:600;color:#fff;white-space:nowrap}
+.rv-corrigido{background:#1b7f3b}.rv-repete{background:#b3261e}.rv-parte{background:#b26a00}.rv-piorou{background:#7a1020}.rv-nao{background:#5b6472}.rv-pendente{background:#8a93a2}
+.en-tab tr.nv-novo td{background:color-mix(in srgb,#7c3aed 9%,transparent)}
+.en-tab tr.nv-reg td{background:color-mix(in srgb,#b3261e 11%,transparent)}
+.en-tab tr.nv-novo td:first-child{border-left:6px solid #7c3aed}
+.en-tab tr.nv-reg td:first-child{border-left:6px solid #b3261e}
+.en-nv{display:inline-block;padding:.1rem .55rem;border-radius:6px;font-size:.8rem;font-weight:800;letter-spacing:.02em;color:#fff;margin-right:.4rem}
+.en-nv.novo{background:#7c3aed}.en-nv.reg{background:#b3261e}
+.en-alerta{margin:.8rem 0;padding:.8rem 1rem;border-left:8px solid var(--cor);background:color-mix(in srgb,var(--cor) 10%,transparent);border-radius:8px;font-size:1.05rem}
+.en-alerta b{display:block;font-size:1.15rem;margin-bottom:.2rem}
+.en-aviso-topo{margin:1rem 0;padding:.8rem 1rem;border:2px solid #7c3aed;border-radius:10px;background:color-mix(in srgb,#7c3aed 7%,transparent)}
+.en-rev-bloco{margin:.6rem 0;padding:.5rem .8rem;border-left:5px solid var(--cor);border-radius:6px;background:color-mix(in srgb,var(--cor) 8%,transparent)}
 """
 JS = """
+document.querySelectorAll('[data-filtro]').forEach(function(b){b.addEventListener('click',function(){
+ var so=b.getAttribute('data-filtro')==='1';document.querySelectorAll('.en-tab tbody tr').forEach(function(r){r.style.display=(so&&!r.getAttribute('data-nv'))?'none':'';});});});
 document.querySelectorAll('[data-abrir]').forEach(function(b){b.addEventListener('click',function(){
  var v=b.getAttribute('data-abrir')==='1';document.querySelectorAll('details.en-mod').forEach(function(d){d.open=v;});});});
 """
@@ -81,7 +95,8 @@ def ler(f):
         tit, _, corpo = p.partition("\n")
         if tit.strip().startswith(SECOES) and corpo.strip():
             sec.append((tit.strip(), corpo.strip()))
-    return dict(id=m.group(1), titulo=m.group(2).strip(), grav=grav(cab["Gravidade"]), cab=cab, sec=sec)
+    rets = [p for p in re.split(r"^## ", t, flags=re.M)[1:] if p.strip().lower().startswith("reteste")]
+    return dict(id=m.group(1), titulo=m.group(2).strip(), grav=grav(cab["Gravidade"]), cab=cab, sec=sec, rets=rets)
 
 
 def classificacao(hom):
@@ -100,6 +115,62 @@ def carregar(hom):
         itens.sort(key=lambda r: (ORDEM[r["grav"]], r["id"]))
         out.append((mid, nome, itens))
     return out
+
+
+REV = [("corrigido", "Corrigido", "rv-corrigido"), ("repete", "Repete", "rv-repete"), ("parte", "Em parte", "rv-parte"),
+       ("piorou", "Piorou", "rv-piorou"), ("nao", "Não foi possível", "rv-nao"), ("pendente", "Ainda não revalidado", "rv-pendente")]
+REVCOR = {"corrigido": "#1b7f3b", "repete": "#b3261e", "parte": "#b26a00", "piorou": "#7a1020", "nao": "#5b6472", "pendente": "#8a93a2"}
+
+
+def revalidacao(x):
+    """Situação do erro na revalidação, lida da própria ficha: a situação 'Corrigida' ou o resultado do último reteste.
+    Devolve (chave, rótulo, classe CSS, data do reteste ou ''). O erro corrigido continua na lista; só ganha esta marca."""
+    sit = (x["cab"].get("Situação") or "").strip().lower()
+    data = ""
+    rets = x.get("rets") or []
+    if rets:
+        m = re.match(r"reteste(?: parcial)?(?: de)?\s*([0-9]{1,2}/[0-9]{1,2}(?:/[0-9]{2,4})?)", rets[-1].strip().lower())
+        data = m.group(1) if m else ""
+    if sit.startswith("corrigid"):
+        ch = "parte" if "em parte" in sit else "corrigido"
+    elif rets:
+        corpo = re.sub(r"\s+", " ", rets[-1][:900]).lower()
+        if "piorou" in corpo:
+            ch = "piorou"
+        elif re.search(r"corrigid[oa]\s+em\s+parte|em parte", corpo[:400]):
+            ch = "parte"
+        elif re.search(r"n[ãa]o se repete|corrigid[oa]", corpo[:400]) and not re.search(r"\brepete\b(?!\w)", corpo[:120].replace("não se repete", "")):
+            ch = "corrigido"
+        elif re.search(r"\brepete\b|continua|persiste|mesmo erro", corpo[:400]):
+            ch = "repete"
+        elif re.search(r"n[ãa]o foi poss[ií]vel|n[ãa]o reteste|bloqueado", corpo[:400]):
+            ch = "nao"
+        else:
+            ch = "pendente"
+    else:
+        ch = "pendente"
+    rot, css = next((r, c) for k, r, c in REV if k == ch)
+    return ch, rot, css, data
+
+
+def selo_rev(x):
+    ch, rot, css, data = revalidacao(x)
+    return f'<span class="en-rev {css}">{E(rot)}</span>' + (f' <small>({E(data)})</small>' if data and ch != "pendente" else "")
+
+
+def destaque_novo(c):
+    """Erro que a versão nova tem e o legado NÃO tinha: 'reg' (o legado funcionava) ou 'novo' (não existia no legado). Senão ''."""
+    if not c:
+        return ""
+    novo = (c.get("erro_novo") or "").strip().lower().startswith("sim")
+    leg = (c.get("tambem_no_legado") or "").strip().lower()
+    if not novo or not leg.startswith("não") or leg.startswith("não se sabe"):
+        return ""
+    return "reg" if "funcionava" in leg else "novo"
+
+
+def selo_novo(d):
+    return {"reg": '<span class="en-nv reg">REGRESSÃO</span>', "novo": '<span class="en-nv novo">NOVO NA VERSÃO NOVA</span>'}.get(d, "")
 
 
 def links(erros, novo):
@@ -146,7 +217,17 @@ def corpo_ficha(x, lig):
     ver = f'<p><a class="botao" href="../{a}#{x["id"].lower()}">Ver a tela do erro, com as evidências</a></p>' if a else ""
     meta = " · ".join(f"<b>{E(k)}:</b> {E(x['cab'][k])}" for k in CAMPOS if x["cab"].get(k))
     corpo = "".join(f'<p class="en-rot">{E(t)}</p>{md(c)}' for t, c in x["sec"])
-    return (f'<p class="en-meta"><span class="en-grav" style="--cor:{COR[x["grav"]]}">{E(x["grav"])}</span> {meta}</p>{bloco_classificacao(CLASS.get(x["id"]))}{ver}{corpo}')
+    d = destaque_novo(CLASS.get(x["id"]))
+    alerta = ""
+    if d:
+        txt = ("Este erro NÃO existia no legado: lá a função trabalhava, e na versão nova deixou de trabalhar (regressão)." if d == "reg"
+               else "Este erro NÃO existia no legado: aparece só na versão nova.")
+        alerta = f'<div class="en-alerta" style="--cor:{"#b3261e" if d == "reg" else "#7c3aed"}"><b>{selo_novo(d)}</b>{E(txt)}</div>'
+    ch, rot, css, data = revalidacao(x)
+    rev = (f'<div class="en-rev-bloco" style="--cor:{REVCOR[ch]}"><b>Revalidação:</b> <span class="en-rev {css}">{E(rot)}</span>'
+           + (f' (reteste de {E(data)})' if data else "")
+           + ("" if ch != "corrigido" else " O erro continua listado, como registro do que foi encontrado e corrigido.") + '</div>')
+    return (f'{alerta}<p class="en-meta"><span class="en-grav" style="--cor:{COR[x["grav"]]}">{E(x["grav"])}</span> {meta}</p>{rev}{bloco_classificacao(CLASS.get(x["id"]))}{ver}{corpo}')
 
 
 CLASS = {}
@@ -160,6 +241,9 @@ def pagina(hom, destino, erros, novo, cabecalho, rodape):
     lig = links(erros, novo)
     total = sum(len(i) for _, _, i in dados)
     tg = {k: sum(1 for _, _, i in dados for x in i if x["grav"] == k) for k in ORDEM}
+    n_reg = sum(1 for _, _, i in dados for x in i if destaque_novo(CLASS.get(x["id"])) == "reg")
+    n_novo = sum(1 for _, _, i in dados for x in i if destaque_novo(CLASS.get(x["id"])) == "novo")
+    rv = {k: sum(1 for _, _, i in dados for x in i if revalidacao(x)[0] == k) for k, _r, _c in REV}
     word_src = Path(hom) / "versao-nova/defeitos-encontrados" / WORD
     word = ""
     if word_src.exists():
@@ -173,8 +257,13 @@ def pagina(hom, destino, erros, novo, cabecalho, rodape):
     for mid, nome, itens in dados:
         c = {k: sum(1 for x in itens if x["grav"] == k) for k in ORDEM}
         resumo = ", ".join(f"{n} {k}" for k, n in c.items() if n)
-        tab = ('<table class="en-tab"><thead><tr><th>Defeito</th><th>Gravidade</th><th>Tela</th><th>Título</th><th>Erro novo?</th><th>No legado?</th><th>Contraria a norma?</th></tr></thead><tbody>'
-               + "".join(f'<tr><td><a href="erros-novo/{x["id"].lower()}.html">{E(x["id"])}</a></td><td>{E(x["grav"])}</td><td>{E(x["cab"].get("Tela") or "—")}</td><td>{E(x["titulo"])}{_fechado(x)}</td>{_celulas(CLASS.get(x["id"]))}</tr>' for x in itens) + "</tbody></table>")
+        def _linha(x):
+            d = destaque_novo(CLASS.get(x["id"]))
+            cls = f' class="nv-{d}"' if d else ""
+            return (f'<tr{cls} data-nv="{d}"><td><a href="erros-novo/{x["id"].lower()}.html">{E(x["id"])}</a></td><td>{E(x["grav"])}</td><td>{E(x["cab"].get("Tela") or "—")}</td>'
+                    f'<td>{selo_novo(d)}{E(x["titulo"])}{_fechado(x)}</td><td>{selo_rev(x)}</td>{_celulas(CLASS.get(x["id"]))}</tr>')
+        tab = ('<table class="en-tab"><thead><tr><th>Defeito</th><th>Gravidade</th><th>Tela</th><th>Título</th><th>Revalidação</th><th>Erro novo?</th><th>No legado?</th><th>Contraria a norma?</th></tr></thead><tbody>'
+               + "".join(_linha(x) for x in itens) + "</tbody></table>")
         secs.append(f'<details class="en-mod" id="{mid}" open><summary>{E(nome)}<small>{len(itens)} erros · {E(resumo)}</small></summary><div class="en-corpo">{tab}</div></details>')
         for x in itens:
             c2 = (f'<main class="conteudo" id="conteudo"><p><a href="../erros-novo.html#{mid}">← Erros: {E(nome)}</a></p><h1>{E(x["id"])}: {E(x["titulo"])}</h1>'
@@ -184,6 +273,10 @@ def pagina(hom, destino, erros, novo, cabecalho, rodape):
     corpo = (f'<main class="conteudo" id="conteudo">{TRILHA_N}<p><a href="erros-legado.html">Ver os erros do legado</a></p><h1>Erros encontrados na versão nova</h1>'
              f'<p>Todos os erros encontrados nos testes de tela da versão nova (de 17/10 a 20/11/2026), módulo a módulo. O ambiente de teste só tem informação fictícia. Clique no defeito para ver o que fazer para reproduzir, o que era esperado, o que aconteceu e o impacto, e o botão para a tela do erro, com as evidências. Tela provisória (ainda por construir) não é erro.</p>'
              f'<p><b>{total} erros:</b> ' + ", ".join(f"{n} {k}" for k, n in tg.items() if n) + '.</p>'
+             f'<div class="en-aviso-topo"><p><b>{n_reg + n_novo} erros que o legado não tinha</b> (destacados em cor nas listas): '
+             f'<span class="en-nv reg">REGRESSÃO</span> {n_reg} (o legado funcionava) e <span class="en-nv novo">NOVO NA VERSÃO NOVA</span> {n_novo} (não existia no legado). '
+             '<button class="botao" type="button" data-filtro="1">Mostrar só esses</button> <button class="botao" type="button" data-filtro="0">Mostrar todos</button></p>'
+             '<p><b>Revalidação</b> (os erros corrigidos <u>não saem da lista</u>: ficam com a marca "Corrigido"): ' + ", ".join(f"{n} {r.lower()}" for k, r, _c in REV for n in [rv[k]] if n) + '.</p></div>'
              f'<div class="en-topo"><button class="botao" type="button" data-abrir="1">Abrir tudo</button><button class="botao" type="button" data-abrir="0">Fechar tudo</button>{word}</div>{"".join(secs)}</main>')
     (Path(destino) / "erros-novo.html").write_text(
         cabecalho("Erros encontrados na versão nova", "").replace("</head>", f"<style>{CSS}</style></head>") + corpo + rodape("").replace("</body>", f"<script>{JS}</script></body>"), encoding="utf-8")
