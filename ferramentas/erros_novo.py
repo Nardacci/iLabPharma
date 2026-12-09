@@ -117,9 +117,9 @@ def carregar(hom):
     return out
 
 
-REV = [("corrigido", "Corrigido", "rv-corrigido"), ("repete", "Repete", "rv-repete"), ("parte", "Em parte", "rv-parte"),
-       ("piorou", "Piorou", "rv-piorou"), ("nao", "Não foi possível", "rv-nao"), ("pendente", "Ainda não revalidado", "rv-pendente")]
-REVCOR = {"corrigido": "#1b7f3b", "repete": "#b3261e", "parte": "#b26a00", "piorou": "#7a1020", "nao": "#5b6472", "pendente": "#8a93a2"}
+REV = [("corrigido", "Corrigido", "rv-corrigido"), ("repete", "Repete", "rv-repete"), ("parte", "Em partes", "rv-parte"),
+       ("piorou", "Piorou", "rv-piorou"), ("nao", "Não foi possível", "rv-nao"), ("pendente", "Não revalidado", "rv-pendente"), ("novo", "Defeito novo", "rv-nao")]
+REVCOR = {"corrigido": "#1b7f3b", "repete": "#b3261e", "parte": "#b26a00", "piorou": "#7a1020", "nao": "#5b6472", "pendente": "#8a93a2", "novo": "#5b6472"}
 
 
 def revalidacao(x):
@@ -131,7 +131,14 @@ def revalidacao(x):
     if rets:
         m = re.match(r"reteste(?: parcial)?(?: de)?\s*([0-9]{1,2}/[0-9]{1,2}(?:/[0-9]{2,4})?)", rets[-1].strip().lower())
         data = m.group(1) if m else ""
-    if sit.startswith("corrigid"):
+    # Situação padronizada (09/12/2026): "<Status> em dd/mm/aaaa"; a data da própria linha vale mais que a do reteste.
+    mdat = re.search(r"(\d{2}/\d{2}/\d{4})", sit)
+    if sit.startswith(("corrigido em", "repete em", "em partes em", "não revalidado", "aberto em")):
+        if mdat:
+            data = mdat.group(1)
+        ch = ("corrigido" if sit.startswith("corrigido") else "repete" if sit.startswith("repete") else
+              "parte" if sit.startswith("em partes") else "novo" if sit.startswith("aberto") else "pendente")
+    elif sit.startswith("corrigid"):
         ch = "parte" if "em parte" in sit else "corrigido"
     elif rets:
         corpo = re.sub(r"\s+", " ", rets[-1][:900]).lower()
@@ -150,12 +157,14 @@ def revalidacao(x):
     else:
         ch = "pendente"
     rot, css = next((r, c) for k, r, c in REV if k == ch)
+    if not data and mdat and ch != "pendente":
+        data = mdat.group(1)
     return ch, rot, css, data
 
 
 def selo_rev(x):
     ch, rot, css, data = revalidacao(x)
-    return f'<span class="en-rev {css}">{E(rot)}</span>' + (f' <small>({E(data)})</small>' if data and ch != "pendente" else "")
+    return f'<span class="en-rev {css}">{E(rot)}</span>' + (f' <small>({E(data)})</small>' if data else "")
 
 
 def destaque_novo(c):
