@@ -14,6 +14,7 @@ from pathlib import Path
 
 import markdown
 
+import fluxo_rq
 import higiene
 
 E = html.escape
@@ -263,6 +264,16 @@ def pagina(hom, destino, erros, novo, cabecalho, rodape):
     pasta = Path(destino) / "erros-novo"
     pasta.mkdir(exist_ok=True)
     secs = []
+    _ids_fluxo = fluxo_rq.ids_ou_vazio(hom)
+    if _ids_fluxo:
+        _it = sorted((x for _m, _n, _i in dados for x in _i if x["id"] in _ids_fluxo), key=lambda r: (ORDEM[r["grav"]], r["id"]))
+        _c = {k: sum(1 for x in _it if x["grav"] == k) for k in ORDEM}
+        _linhas = "".join(
+            f'<tr><td><a href="erros-novo/{x["id"].lower()}.html">{E(x["id"])}</a></td><td>{E(x["grav"])}</td><td>{E(x["cab"].get("Tela") or "—")}</td><td>{E(x["titulo"])}{_fechado(x)}</td><td>{selo_rev(x)}</td></tr>' for x in _it)
+        secs.append(f'<details class="en-mod" id="fluxo-recebimento-quarentena" open><summary>Fluxo: {E(fluxo_rq.NOME)}<small>{len(_it)} erros · '
+                    + ", ".join(f"{n} {k}" for k, n in _c.items() if n)
+                    + f'</small></summary><div class="en-corpo"><p>Todos os erros que aparecem ao percorrer o fluxo do início ao fim, nos três módulos (Principal, Estoque e Controle da Qualidade). '
+                      f'<a href="{fluxo_rq.PAGINA}">Abrir o fluxo, tela por tela</a>.</p><table class="en-tab"><thead><tr><th>Defeito</th><th>Gravidade</th><th>Tela</th><th>Título</th><th>Revalidação</th></tr></thead><tbody>{_linhas}</tbody></table></div></details>')
     for mid, nome, itens in dados:
         c = {k: sum(1 for x in itens if x["grav"] == k) for k in ORDEM}
         resumo = ", ".join(f"{n} {k}" for k, n in c.items() if n)
