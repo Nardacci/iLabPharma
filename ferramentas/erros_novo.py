@@ -163,8 +163,10 @@ def revalidacao(x):
     return ch, rot, css, data
 
 
-def selo_rev(x):
+def selo_rev(x, rotulos=None):
+    """rotulos: troca de nome só na exibição (no fluxo, "Repete" aparece como "Erro")."""
     ch, rot, css, data = revalidacao(x)
+    rot = (rotulos or {}).get(rot, rot)
     return f'<span class="en-rev {css}">{E(rot)}</span>' + (f' <small>({E(data)})</small>' if data else "")
 
 
@@ -269,7 +271,7 @@ def pagina(hom, destino, erros, novo, cabecalho, rodape):
         _it = sorted((x for _m, _n, _i in dados for x in _i if x["id"] in _ids_fluxo), key=lambda r: (ORDEM[r["grav"]], r["id"]))
         _c = {k: sum(1 for x in _it if x["grav"] == k) for k in ORDEM}
         _linhas = "".join(
-            f'<tr><td><a href="erros-novo/{x["id"].lower()}.html">{E(x["id"])}</a></td><td>{E(x["grav"])}</td><td>{E(x["cab"].get("Tela") or "—")}</td><td>{E(x["titulo"])}{_fechado(x)}</td><td>{selo_rev(x)}</td></tr>' for x in _it)
+            f'<tr><td><a href="erros-novo/{x["id"].lower()}.html">{E(x["id"])}</a></td><td>{E(x["grav"])}</td><td>{E(x["cab"].get("Tela") or "—")}</td><td>{E(x["titulo"])}{_fechado(x)}</td><td>{selo_rev(x, {"Repete": "Erro"})}</td></tr>' for x in _it)
         secs.append(f'<details class="en-mod" id="fluxo-recebimento-quarentena" open><summary>Fluxo: {E(fluxo_rq.NOME)}<small>{len(_it)} erros · '
                     + ", ".join(f"{n} {k}" for k, n in _c.items() if n)
                     + f'</small></summary><div class="en-corpo"><p>Todos os erros que aparecem ao percorrer o fluxo do início ao fim, nos três módulos (Principal, Estoque e Controle da Qualidade). '
