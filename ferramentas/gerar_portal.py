@@ -36,6 +36,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import biblioteca  # noqa: E402
 import erros_tela  # noqa: E402
 import erros_novo  # noqa: E402
+import fluxo_rq  # noqa: E402
 import mapa_processos  # noqa: E402
 import inicio  # noqa: E402
 import processo_pagina  # noqa: E402
@@ -1201,6 +1202,10 @@ def gerar(origem, destino, relatorio, atualizar_metadados=False, atualizar_equiv
     (destino / "portal/versao.css").write_text(versao_nova.CSS, encoding="utf-8")
     (destino / "portal/versao.js").write_text(versao_nova.JS, encoding="utf-8")
     arvore_novo = versao_nova.arvore_novo(dados_telas, NOVO, por_id, doc_novo)
+    _fx = {x["id"]: {"titulo": x["titulo"], "grav": x["grav"]} for _m, _n, _its in erros_novo.carregar(hom_) for x in _its}
+    _dados_fluxo = fluxo_rq.gerar(hom_, destino, cabecalho, rodape, _fx)
+    arvore_novo += fluxo_rq.arvore(_dados_fluxo)
+    print(f"Fluxo {fluxo_rq.NOME}: {len(_dados_fluxo['telas']) if _dados_fluxo else 0} telas em {fluxo_rq.PAGINA}.")
     tot_n = sum(versao_nova.contagem(rm)[0] for rm in NOVO.values())
     tot_v = sum(versao_nova.contagem(rm)[1] for rm in NOVO.values())
     print(f"Versão nova: {n_novas} páginas por tela e aba; {tot_v} de {tot_n} telas com conteúdo validado (Principal: {versao_nova.contagem(NOVO['principal'])[1]} de {versao_nova.contagem(NOVO['principal'])[0]}).")
