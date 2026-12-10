@@ -16,6 +16,7 @@ PAGINA = "fluxo-recebimento-quarentena.html"
 MANUAL = "versao-nova/fluxos/recebimento-quarentena-manual-e-passo-a-passo.md"
 EXEC = "versao-nova/fluxos/execucao/2026-12-10-recebimento-quarentena"
 IMG_DIR = "documentacao/img/fluxos/recebimento-quarentena"
+WORD = "versao-nova/fluxos/LabMedSys - Fluxo Recebimento de Material em Quarentena - Manual e Passo a Passo.docx"
 FLUXOGRAMA = "versao-nova/fluxos/recebimento-quarentena-ponta-a-ponta-fluxograma.png"
 ID = re.compile(r"DV-[A-Z]+-N-\d+")
 CSS = """
@@ -124,6 +125,13 @@ def gerar(hom, destino, cabecalho, rodape, fichas):
             src = Path(hom) / EXEC / "evidencias" / Path(i).name
             if src.exists():
                 shutil.copy2(src, pasta / src.name)
+    word = ""
+    w = Path(hom) / WORD
+    if w.exists():
+        dw = destino / "documentacao/arquivos/fluxos"
+        dw.mkdir(parents=True, exist_ok=True)
+        shutil.copy2(w, dw / w.name)
+        word = f'<a class="botao" href="documentacao/arquivos/fluxos/{E(w.name.replace(" ", "%20"))}" download>⤓ Baixar em Word</a> '
     cont = {"trava": 0, "falha": 0, "passa": 0, "bloq": 0}
     corpo = []
     fase = None
@@ -166,7 +174,7 @@ def gerar(hom, destino, cabecalho, rodape, fichas):
                 f'<h1>Fluxo: {E(NOME)}</h1>'
                 f'<p>Do cadastro dos usuários e da estrutura do estoque, passando pelo recebimento, pela quarentena e pela análise do Controle da Qualidade, até o lote aprovado disponível para uso (e, no desvio, o lote reprovado segregado). '
                 f'Atravessa três módulos: Principal, Estoque e Controle da Qualidade. O ambiente de teste só tem informação fictícia.</p>'
-                f'{resumo}<p><a class="botao" href="erros-novo.html#fluxo-recebimento-quarentena">Ver todos os erros deste fluxo</a></p>{img_fluxo}'
+                f'{resumo}<p>{word}<a class="botao" href="erros-novo.html#fluxo-recebimento-quarentena">Ver todos os erros deste fluxo</a></p>{img_fluxo}'
                 f'<h2>Onde o fluxo trava hoje</h2>{tabela(travas)}<h2>Regras que valem em todas as telas</h2>{tabela(regras)}'
                 f'<h2>Telas do fluxo, em ordem</h2><p>Para cada tela: o que fazer, o que deve acontecer, o que acontece hoje e os erros ligados a ela.</p>{"".join(corpo)}</main>')
     (destino / PAGINA).write_text(cabecalho(f"Fluxo: {NOME}", "").replace("</head>", f"<style>{CSS}</style></head>") + conteudo + rodape(""), encoding="utf-8")
