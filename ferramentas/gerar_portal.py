@@ -386,6 +386,8 @@ MODULOS = [
             ("versao-nova/3.estoque/telas-menu/levantamento-do-menu-19-11-2026.md", "Levantamento do menu do Estoque (19/11/2026)", "novo", None),
             ("versao-nova/3.estoque/manual/manual-estoque-versao-nova.md", "Manual da versão nova, por tela", "novo", "versao-nova/3.estoque/manual/LabMedSys - Modulo Estoque - Manual da Versao Nova por Tela.docx"),
             ("versao-nova/3.estoque/resumo-versao-nova.md", "Situação na versão nova", "novo", None),
+            ("versao-nova/fluxos/recebimento-quarentena-ponta-a-ponta.md", "Fluxo de ponta a ponta: recebimento em quarentena até a liberação do lote (Principal, Estoque e CQ)", "novo", None),
+            ("versao-nova/fluxos/execucao/2026-12-10-recebimento-quarentena/resultado.md", "Resultado do fluxo de ponta a ponta (10/12/2026)", "novo", None),
             ("3.estoque/entregaveis/fonte/relatorio-de-testes.md", "Relatório de testes", "inicio", "3.estoque/entregaveis/LabMedSys - Modulo Estoque - Relatorio de Testes.docx"),
             ("3.estoque/entregaveis/fonte/regras-de-negocio.md", "Regras de negócio", "negocio", "3.estoque/entregaveis/LabMedSys - Modulo Estoque - Regras de Negocio.docx"),
             ("3.estoque/entregaveis/fonte/manual-do-usuario.md", "Manual do usuário", "negocio", "3.estoque/entregaveis/LabMedSys - Modulo Estoque - Manual do Usuario.docx"),

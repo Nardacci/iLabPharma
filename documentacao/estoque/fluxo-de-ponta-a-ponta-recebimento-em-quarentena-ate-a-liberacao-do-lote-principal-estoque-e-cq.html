@@ -1,0 +1,552 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fluxo de ponta a ponta: recebimento em quarentena até a liberação do lote (Principal, Estoque e CQ) · Estoque · iLabMedSys</title>
+<meta name="description" content="iLabMedSys: documentação da homologação do LabMedSys, por módulo.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../../portal/portal.css?v=cb98323b">
+<link rel="stylesheet" href="../../portal/erros.css">
+<script>try{var t=localStorage.getItem('ilms-tema');if(t)document.documentElement.dataset.theme=t;}catch(e){}</script>
+</head>
+<body data-raiz="../../">
+<header class="topo">
+  <a class="marca" href="../../index.html" aria-label="iLabMedSys, página inicial"><img src="../../assets/ilabmedsys-logo.svg" alt="iLabMedSys"></a>
+  <nav class="topo-nav" aria-label="Principal">
+    <a href="../../index.html#modulos">Módulos</a>
+    <a href="../../biblioteca.html">Biblioteca</a>
+    <a href="../../telas.html">Devs/QA</a>
+    <a href="../../index.html#publicos">Por público</a>
+    <a href="../../anvisa.html">ANVISA</a>
+    <span class="topo-sub"><a href="../../cronograma.html" aria-haspopup="true">Cronograma ▾</a>
+      <span class="topo-sub-menu"><a href="../../cronograma.html">Legado</a><a href="../../cronograma-novo.html">Novo</a></span></span>
+    <a href="../../apresentacao.html">Apresentação</a>
+  </nav>
+  <div class="topo-acoes">
+    <label class="busca"><span aria-hidden="true">⌕</span><input id="busca" type="search" placeholder="Buscar documento, regra, tela…" aria-label="Buscar na documentação" autocomplete="off"></label>
+    <button class="tema" id="tema" type="button" aria-label="Alternar tema claro e escuro">☾</button>
+  </div>
+  <div class="busca-resultados" id="busca-resultados" role="listbox" hidden></div>
+</header>
+
+<div class="doc-layout">
+  <aside class="lateral" aria-label="Roteiro do módulo">
+    <a class="lat-modulo" href="index.html" style="--cor:#2e9b4f"><span class="icone">▦</span>Estoque</a>
+    <div class="lat-secao">Sobre o módulo</div><div class="lat-grupo"><ul><li><a href="resumo-do-modulo.html">Resumo do módulo</a></li></ul></div><div class="lat-secao">Legado</div><div class="lat-grupo"><div class="lat-titulo">Telas e situação</div><ul><li><a href="reconhecimento-do-modulo.html">Reconhecimento do módulo</a></li><li><a href="inventario-de-telas-e-situacao.html">Inventário de telas e situação</a></li></ul></div><div class="lat-grupo"><div class="lat-titulo">Siga o processo</div><ul><li><a href="compras-e-avaliacao-do-fornecedor.html">Compras e avaliação do fornecedor</a></li><li><a href="recebimento-e-quarentena-conferencia.html">Recebimento e quarentena (conferência)</a></li><li><a href="reprovado-reanalise-e-revalidacao.html">Reprovado, reanálise e revalidação</a></li><li><a href="movimentacao-interna.html">Movimentação interna</a></li><li><a href="almoxarifado-do-controle-da-qualidade.html">Almoxarifado do Controle da Qualidade</a></li><li><a href="inventario.html">Inventário</a></li><li><a href="solicitacao-e-atendimento-a-producao.html">Solicitação e atendimento à produção</a></li><li><a href="devolucao-e-entradas-da-producao.html">Devolução e entradas da produção</a></li><li><a href="remessa-e-expedicao.html">Remessa e expedição</a></li><li><a href="kits.html">Kits</a></li><li><a href="roteiro-de-execucao-cadastros-de-apoio-passo-a-passo.html">Roteiro de execução: Cadastros de apoio (passo a passo)</a></li><li><a href="roteiro-de-execucao-relatorios-passo-a-passo.html">Roteiro de execução: Relatórios (passo a passo)</a></li></ul></div><div class="lat-grupo"><div class="lat-titulo">Menus do sistema, tela a tela</div><ul><li><details class="lat-menu-d"><summary>Informações gerais</summary><ul><li><a href="menu-estoque-entenda-o-menu.html">Menu Estoque: entenda o menu</a></li><li><a href="menu-estoque-visao-geral.html">Menu Estoque: visão geral</a></li><li><a href="menu-cadastros-entenda-o-menu.html">Menu Cadastros: entenda o menu</a></li><li><a href="menu-cadastros-visao-geral.html">Menu Cadastros: visão geral</a></li><li><a href="menu-inventario-entenda-o-menu.html">Menu Inventário: entenda o menu</a></li><li><a href="menu-inventario-visao-geral.html">Menu Inventário: visão geral</a></li><li><a href="menu-gestao-analitica-entenda-o-menu.html">Menu Gestão Analítica: entenda o menu</a></li><li><a href="menu-gestao-analitica-visao-geral.html">Menu Gestão Analítica: visão geral</a></li><li><a href="menu-relatorios-entenda-o-menu.html">Menu Relatórios: entenda o menu</a></li><li><a href="menu-relatorios-visao-geral.html">Menu Relatórios: visão geral</a></li><li><a href="menu-kits-entenda-o-menu.html">Menu Kits: entenda o menu</a></li><li><a href="menu-kits-visao-geral.html">Menu Kits: visão geral</a></li><li><a href="menu-regulatorio-entenda-o-menu.html">Menu Regulatório: entenda o menu</a></li><li><a href="menu-regulatorio-visao-geral.html">Menu Regulatório: visão geral</a></li><li><a href="fora-do-menu-do-estoque-entenda-o-menu.html">Fora do menu do Estoque: entenda o menu</a></li><li><a href="fora-do-menu-do-estoque-visao-geral.html">Fora do menu do Estoque: visão geral</a></li></ul></details></li><li><details class="lat-menu-d"><summary>Menu Estoque</summary><ul><li><details class="lat-tela"><summary>Recebimento de Material</summary><ul><li><a href="recebimento-de-material-analise.html">Análise</a></li><li><a href="recebimento-de-material-manual-do-usuario.html">Manual do usuário</a></li><li><a href="recebimento-de-material-fluxos.html">Fluxos</a></li><li><a href="recebimento-de-material-regras-de-negocio.html">Regras de negócio</a></li><li><a href="recebimento-de-material-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Checklist de Inspeção Veicular</summary><ul><li><a href="checklist-de-inspecao-veicular-analise.html">Análise</a></li><li><a href="checklist-de-inspecao-veicular-manual-do-usuario.html">Manual do usuário</a></li><li><a href="checklist-de-inspecao-veicular-fluxos.html">Fluxos</a></li><li><a href="checklist-de-inspecao-veicular-regras-de-negocio.html">Regras de negócio</a></li><li><a href="checklist-de-inspecao-veicular-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Conferência de Recebimento</summary><ul><li><a href="conferencia-de-recebimento-analise.html">Análise</a></li><li><a href="conferencia-de-recebimento-manual-do-usuario.html">Manual do usuário</a></li><li><a href="conferencia-de-recebimento-fluxos.html">Fluxos</a></li><li><a href="conferencia-de-recebimento-regras-de-negocio.html">Regras de negócio</a></li><li><a href="conferencia-de-recebimento-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Endereçamento de Material</summary><ul><li><a href="enderecamento-de-material-analise.html">Análise</a></li><li><a href="enderecamento-de-material-manual-do-usuario.html">Manual do usuário</a></li><li><a href="enderecamento-de-material-fluxos.html">Fluxos</a></li><li><a href="enderecamento-de-material-regras-de-negocio.html">Regras de negócio</a></li><li><a href="enderecamento-de-material-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Controle da Qualidade</summary><ul><li><a href="controle-da-qualidade-analise.html">Análise</a></li><li><a href="controle-da-qualidade-manual-do-usuario.html">Manual do usuário</a></li><li><a href="controle-da-qualidade-fluxos.html">Fluxos</a></li><li><a href="controle-da-qualidade-regras-de-negocio.html">Regras de negócio</a></li><li><a href="controle-da-qualidade-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Movimentação de Quarentena</summary><ul><li><a href="movimentacao-de-quarentena-analise.html">Análise</a></li><li><a href="movimentacao-de-quarentena-manual-do-usuario.html">Manual do usuário</a></li><li><a href="movimentacao-de-quarentena-fluxos.html">Fluxos</a></li><li><a href="movimentacao-de-quarentena-regras-de-negocio.html">Regras de negócio</a></li><li><a href="movimentacao-de-quarentena-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Movimentação de Material</summary><ul><li><a href="movimentacao-de-material-analise.html">Análise</a></li><li><a href="movimentacao-de-material-manual-do-usuario.html">Manual do usuário</a></li><li><a href="movimentacao-de-material-fluxos.html">Fluxos</a></li><li><a href="movimentacao-de-material-regras-de-negocio.html">Regras de negócio</a></li><li><a href="movimentacao-de-material-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Endereço do Estoque</summary><ul><li><a href="endereco-do-estoque-analise.html">Análise</a></li><li><a href="endereco-do-estoque-manual-do-usuario.html">Manual do usuário</a></li><li><a href="endereco-do-estoque-fluxos.html">Fluxos</a></li><li><a href="endereco-do-estoque-regras-de-negocio.html">Regras de negócio</a></li><li><a href="endereco-do-estoque-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Disponibilidade de Estoque</summary><ul><li><a href="disponibilidade-de-estoque-analise.html">Análise</a></li><li><a href="disponibilidade-de-estoque-manual-do-usuario.html">Manual do usuário</a></li><li><a href="disponibilidade-de-estoque-fluxos.html">Fluxos</a></li><li><a href="disponibilidade-de-estoque-regras-de-negocio.html">Regras de negócio</a></li><li><a href="disponibilidade-de-estoque-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Disponibilidade do Lote</summary><ul><li><a href="disponibilidade-do-lote-analise.html">Análise</a></li><li><a href="disponibilidade-do-lote-manual-do-usuario.html">Manual do usuário</a></li><li><a href="disponibilidade-do-lote-fluxos.html">Fluxos</a></li><li><a href="disponibilidade-do-lote-regras-de-negocio.html">Regras de negócio</a></li><li><a href="disponibilidade-do-lote-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Histórico do Lote</summary><ul><li><a href="historico-do-lote-analise.html">Análise</a></li><li><a href="historico-do-lote-manual-do-usuario.html">Manual do usuário</a></li><li><a href="historico-do-lote-fluxos.html">Fluxos</a></li><li><a href="historico-do-lote-regras-de-negocio.html">Regras de negócio</a></li><li><a href="historico-do-lote-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Solicitação de Material (Produção)</summary><ul><li><a href="solicitacao-de-material-producao-analise.html">Análise</a></li><li><a href="solicitacao-de-material-producao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="solicitacao-de-material-producao-fluxos.html">Fluxos</a></li><li><a href="solicitacao-de-material-producao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="solicitacao-de-material-producao-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Atendimento de Solicitação</summary><ul><li><a href="atendimento-de-solicitacao-analise.html">Análise</a></li><li><a href="atendimento-de-solicitacao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="atendimento-de-solicitacao-fluxos.html">Fluxos</a></li><li><a href="atendimento-de-solicitacao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="atendimento-de-solicitacao-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Separação de Material</summary><ul><li><a href="separacao-de-material-analise.html">Análise</a></li><li><a href="separacao-de-material-manual-do-usuario.html">Manual do usuário</a></li><li><a href="separacao-de-material-fluxos.html">Fluxos</a></li><li><a href="separacao-de-material-regras-de-negocio.html">Regras de negócio</a></li><li><a href="separacao-de-material-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Central de Pesagem</summary><ul><li><a href="central-de-pesagem-analise.html">Análise</a></li><li><a href="central-de-pesagem-manual-do-usuario.html">Manual do usuário</a></li><li><a href="central-de-pesagem-fluxos.html">Fluxos</a></li><li><a href="central-de-pesagem-regras-de-negocio.html">Regras de negócio</a></li><li><a href="central-de-pesagem-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Solicitação de Material (Consumo)</summary><ul><li><a href="solicitacao-de-material-consumo-analise.html">Análise</a></li><li><a href="solicitacao-de-material-consumo-manual-do-usuario.html">Manual do usuário</a></li><li><a href="solicitacao-de-material-consumo-fluxos.html">Fluxos</a></li><li><a href="solicitacao-de-material-consumo-regras-de-negocio.html">Regras de negócio</a></li><li><a href="solicitacao-de-material-consumo-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Saída de Material</summary><ul><li><a href="saida-de-material-analise.html">Análise</a></li><li><a href="saida-de-material-manual-do-usuario.html">Manual do usuário</a></li><li><a href="saida-de-material-fluxos.html">Fluxos</a></li><li><a href="saida-de-material-regras-de-negocio.html">Regras de negócio</a></li><li><a href="saida-de-material-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Aprovação de Solicitação</summary><ul><li><a href="aprovacao-de-solicitacao-analise.html">Análise</a></li><li><a href="aprovacao-de-solicitacao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="aprovacao-de-solicitacao-fluxos.html">Fluxos</a></li><li><a href="aprovacao-de-solicitacao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="aprovacao-de-solicitacao-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Devolução</summary><ul><li><a href="devolucao-analise.html">Análise</a></li><li><a href="devolucao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="devolucao-fluxos.html">Fluxos</a></li><li><a href="devolucao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="devolucao-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Entrada de Material - Outras</summary><ul><li><a href="entrada-de-material-outras-analise.html">Análise</a></li><li><a href="entrada-de-material-outras-manual-do-usuario.html">Manual do usuário</a></li><li><a href="entrada-de-material-outras-fluxos.html">Fluxos</a></li><li><a href="entrada-de-material-outras-regras-de-negocio.html">Regras de negócio</a></li><li><a href="entrada-de-material-outras-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Entrada de Material - Produção</summary><ul><li><a href="entrada-de-material-producao-analise.html">Análise</a></li><li><a href="entrada-de-material-producao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="entrada-de-material-producao-fluxos.html">Fluxos</a></li><li><a href="entrada-de-material-producao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="entrada-de-material-producao-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Entrada de Produção</summary><ul><li><a href="entrada-de-producao-analise.html">Análise</a></li><li><a href="entrada-de-producao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="entrada-de-producao-fluxos.html">Fluxos</a></li><li><a href="entrada-de-producao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="entrada-de-producao-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Devolução da Produção</summary><ul><li><a href="devolucao-da-producao-analise.html">Análise</a></li><li><a href="devolucao-da-producao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="devolucao-da-producao-fluxos.html">Fluxos</a></li><li><a href="devolucao-da-producao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="devolucao-da-producao-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Remessa de Material</summary><ul><li><a href="remessa-de-material-analise.html">Análise</a></li><li><a href="remessa-de-material-manual-do-usuario.html">Manual do usuário</a></li><li><a href="remessa-de-material-fluxos.html">Fluxos</a></li><li><a href="remessa-de-material-regras-de-negocio.html">Regras de negócio</a></li><li><a href="remessa-de-material-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Agenda de Reanálise</summary><ul><li><a href="agenda-de-reanalise-analise.html">Análise</a></li><li><a href="agenda-de-reanalise-manual-do-usuario.html">Manual do usuário</a></li><li><a href="agenda-de-reanalise-fluxos.html">Fluxos</a></li><li><a href="agenda-de-reanalise-regras-de-negocio.html">Regras de negócio</a></li><li><a href="agenda-de-reanalise-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Reanálise - Avulsa</summary><ul><li><a href="reanalise-avulsa-analise.html">Análise</a></li><li><a href="reanalise-avulsa-manual-do-usuario.html">Manual do usuário</a></li><li><a href="reanalise-avulsa-fluxos.html">Fluxos</a></li><li><a href="reanalise-avulsa-regras-de-negocio.html">Regras de negócio</a></li><li><a href="reanalise-avulsa-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Revalidação de Lote</summary><ul><li><a href="revalidacao-de-lote-analise.html">Análise</a></li><li><a href="revalidacao-de-lote-manual-do-usuario.html">Manual do usuário</a></li><li><a href="revalidacao-de-lote-fluxos.html">Fluxos</a></li><li><a href="revalidacao-de-lote-regras-de-negocio.html">Regras de negócio</a></li><li><a href="revalidacao-de-lote-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Avaliação do Fornecedor</summary><ul><li><a href="avaliacao-do-fornecedor-analise.html">Análise</a></li><li><a href="avaliacao-do-fornecedor-manual-do-usuario.html">Manual do usuário</a></li><li><a href="avaliacao-do-fornecedor-fluxos.html">Fluxos</a></li><li><a href="avaliacao-do-fornecedor-regras-de-negocio.html">Regras de negócio</a></li><li><a href="avaliacao-do-fornecedor-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Disponibilidade por Local</summary><ul><li><a href="disponibilidade-por-local-analise.html">Análise</a></li><li><a href="disponibilidade-por-local-manual-do-usuario.html">Manual do usuário</a></li><li><a href="disponibilidade-por-local-fluxos.html">Fluxos</a></li><li><a href="disponibilidade-por-local-regras-de-negocio.html">Regras de negócio</a></li><li><a href="disponibilidade-por-local-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Consulta Endereço Item</summary><ul><li><a href="consulta-endereco-item-analise.html">Análise</a></li><li><a href="consulta-endereco-item-manual-do-usuario.html">Manual do usuário</a></li><li><a href="consulta-endereco-item-fluxos.html">Fluxos</a></li><li><a href="consulta-endereco-item-regras-de-negocio.html">Regras de negócio</a></li><li><a href="consulta-endereco-item-anvisa.html">Anvisa</a></li></ul></details></li></ul></details></li><li><details class="lat-menu-d"><summary>Menu Cadastros</summary><ul><li><details class="lat-tela"><summary>Grupo do Item</summary><ul><li><a href="grupo-do-item-analise.html">Análise</a></li><li><a href="grupo-do-item-manual-do-usuario.html">Manual do usuário</a></li><li><a href="grupo-do-item-fluxos.html">Fluxos</a></li><li><a href="grupo-do-item-regras-de-negocio.html">Regras de negócio</a></li><li><a href="grupo-do-item-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Subgrupo do Item</summary><ul><li><a href="subgrupo-do-item-analise.html">Análise</a></li><li><a href="subgrupo-do-item-manual-do-usuario.html">Manual do usuário</a></li><li><a href="subgrupo-do-item-fluxos.html">Fluxos</a></li><li><a href="subgrupo-do-item-regras-de-negocio.html">Regras de negócio</a></li><li><a href="subgrupo-do-item-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Unidade de Medida</summary><ul><li><a href="unidade-de-medida-analise.html">Análise</a></li><li><a href="unidade-de-medida-manual-do-usuario.html">Manual do usuário</a></li><li><a href="unidade-de-medida-fluxos.html">Fluxos</a></li><li><a href="unidade-de-medida-regras-de-negocio.html">Regras de negócio</a></li><li><a href="unidade-de-medida-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Conversão de Unidade</summary><ul><li><a href="conversao-de-unidade-analise.html">Análise</a></li><li><a href="conversao-de-unidade-manual-do-usuario.html">Manual do usuário</a></li><li><a href="conversao-de-unidade-fluxos.html">Fluxos</a></li><li><a href="conversao-de-unidade-regras-de-negocio.html">Regras de negócio</a></li><li><a href="conversao-de-unidade-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Estoque Rua</summary><ul><li><a href="estoque-rua-analise.html">Análise</a></li><li><a href="estoque-rua-manual-do-usuario.html">Manual do usuário</a></li><li><a href="estoque-rua-fluxos.html">Fluxos</a></li><li><a href="estoque-rua-regras-de-negocio.html">Regras de negócio</a></li><li><a href="estoque-rua-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Estoque Coluna</summary><ul><li><a href="estoque-coluna-analise.html">Análise</a></li><li><a href="estoque-coluna-manual-do-usuario.html">Manual do usuário</a></li><li><a href="estoque-coluna-fluxos.html">Fluxos</a></li><li><a href="estoque-coluna-regras-de-negocio.html">Regras de negócio</a></li><li><a href="estoque-coluna-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Estoque Andar</summary><ul><li><a href="estoque-andar-analise.html">Análise</a></li><li><a href="estoque-andar-manual-do-usuario.html">Manual do usuário</a></li><li><a href="estoque-andar-fluxos.html">Fluxos</a></li><li><a href="estoque-andar-regras-de-negocio.html">Regras de negócio</a></li><li><a href="estoque-andar-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>NCM</summary><ul><li><a href="ncm-analise.html">Análise</a></li><li><a href="ncm-manual-do-usuario.html">Manual do usuário</a></li><li><a href="ncm-fluxos.html">Fluxos</a></li><li><a href="ncm-regras-de-negocio.html">Regras de negócio</a></li><li><a href="ncm-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Local de Armazenagem</summary><ul><li><a href="local-de-armazenagem-analise.html">Análise</a></li><li><a href="local-de-armazenagem-manual-do-usuario.html">Manual do usuário</a></li><li><a href="local-de-armazenagem-fluxos.html">Fluxos</a></li><li><a href="local-de-armazenagem-regras-de-negocio.html">Regras de negócio</a></li><li><a href="local-de-armazenagem-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Centro de Custo</summary><ul><li><a href="centro-de-custo-analise.html">Análise</a></li><li><a href="centro-de-custo-manual-do-usuario.html">Manual do usuário</a></li><li><a href="centro-de-custo-fluxos.html">Fluxos</a></li><li><a href="centro-de-custo-regras-de-negocio.html">Regras de negócio</a></li><li><a href="centro-de-custo-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Natureza da Operação</summary><ul><li><a href="natureza-da-operacao-analise.html">Análise</a></li><li><a href="natureza-da-operacao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="natureza-da-operacao-fluxos.html">Fluxos</a></li><li><a href="natureza-da-operacao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="natureza-da-operacao-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Item</summary><ul><li><a href="item-analise.html">Análise</a></li><li><a href="item-manual-do-usuario.html">Manual do usuário</a></li><li><a href="item-fluxos.html">Fluxos</a></li><li><a href="item-regras-de-negocio.html">Regras de negócio</a></li><li><a href="item-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Substância Controlada</summary><ul><li><a href="substancia-controlada-analise.html">Análise</a></li><li><a href="substancia-controlada-manual-do-usuario.html">Manual do usuário</a></li><li><a href="substancia-controlada-fluxos.html">Fluxos</a></li><li><a href="substancia-controlada-regras-de-negocio.html">Regras de negócio</a></li><li><a href="substancia-controlada-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Conta Financeira</summary><ul><li><a href="conta-financeira-analise.html">Análise</a></li><li><a href="conta-financeira-manual-do-usuario.html">Manual do usuário</a></li><li><a href="conta-financeira-fluxos.html">Fluxos</a></li><li><a href="conta-financeira-regras-de-negocio.html">Regras de negócio</a></li><li><a href="conta-financeira-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Conversão Fornecedor</summary><ul><li><a href="conversao-fornecedor-analise.html">Análise</a></li><li><a href="conversao-fornecedor-manual-do-usuario.html">Manual do usuário</a></li><li><a href="conversao-fornecedor-fluxos.html">Fluxos</a></li><li><a href="conversao-fornecedor-regras-de-negocio.html">Regras de negócio</a></li><li><a href="conversao-fornecedor-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Grupo Usuário - Almoxarifado</summary><ul><li><a href="grupo-usuario-almoxarifado-analise.html">Análise</a></li><li><a href="grupo-usuario-almoxarifado-manual-do-usuario.html">Manual do usuário</a></li><li><a href="grupo-usuario-almoxarifado-fluxos.html">Fluxos</a></li><li><a href="grupo-usuario-almoxarifado-regras-de-negocio.html">Regras de negócio</a></li><li><a href="grupo-usuario-almoxarifado-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Almoxarifado</summary><ul><li><a href="almoxarifado-analise.html">Análise</a></li><li><a href="almoxarifado-manual-do-usuario.html">Manual do usuário</a></li><li><a href="almoxarifado-fluxos.html">Fluxos</a></li><li><a href="almoxarifado-regras-de-negocio.html">Regras de negócio</a></li><li><a href="almoxarifado-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Classificação de Reanálise</summary><ul><li><a href="classificacao-de-reanalise-analise.html">Análise</a></li><li><a href="classificacao-de-reanalise-manual-do-usuario.html">Manual do usuário</a></li><li><a href="classificacao-de-reanalise-fluxos.html">Fluxos</a></li><li><a href="classificacao-de-reanalise-regras-de-negocio.html">Regras de negócio</a></li><li><a href="classificacao-de-reanalise-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>SJB</summary><ul><li><a href="sjb-analise.html">Análise</a></li><li><a href="sjb-manual-do-usuario.html">Manual do usuário</a></li><li><a href="sjb-fluxos.html">Fluxos</a></li><li><a href="sjb-regras-de-negocio.html">Regras de negócio</a></li><li><a href="sjb-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Tipo de Referência</summary><ul><li><a href="tipo-de-referencia-analise.html">Análise</a></li><li><a href="tipo-de-referencia-manual-do-usuario.html">Manual do usuário</a></li><li><a href="tipo-de-referencia-fluxos.html">Fluxos</a></li><li><a href="tipo-de-referencia-regras-de-negocio.html">Regras de negócio</a></li><li><a href="tipo-de-referencia-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Motivo da Movimentação</summary><ul><li><a href="motivo-da-movimentacao-analise.html">Análise</a></li><li><a href="motivo-da-movimentacao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="motivo-da-movimentacao-fluxos.html">Fluxos</a></li><li><a href="motivo-da-movimentacao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="motivo-da-movimentacao-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Parâmetros do Estoque</summary><ul><li><a href="parametros-do-estoque-analise.html">Análise</a></li><li><a href="parametros-do-estoque-manual-do-usuario.html">Manual do usuário</a></li><li><a href="parametros-do-estoque-fluxos.html">Fluxos</a></li><li><a href="parametros-do-estoque-regras-de-negocio.html">Regras de negócio</a></li><li><a href="parametros-do-estoque-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Classe do Item</summary><ul><li><a href="classe-do-item-analise.html">Análise</a></li><li><a href="classe-do-item-manual-do-usuario.html">Manual do usuário</a></li><li><a href="classe-do-item-fluxos.html">Fluxos</a></li><li><a href="classe-do-item-regras-de-negocio.html">Regras de negócio</a></li><li><a href="classe-do-item-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Classificação do Item</summary><ul><li><a href="classificacao-do-item-analise.html">Análise</a></li><li><a href="classificacao-do-item-manual-do-usuario.html">Manual do usuário</a></li><li><a href="classificacao-do-item-fluxos.html">Fluxos</a></li><li><a href="classificacao-do-item-regras-de-negocio.html">Regras de negócio</a></li><li><a href="classificacao-do-item-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Condição de Armazenagem</summary><ul><li><a href="condicao-de-armazenagem-analise.html">Análise</a></li><li><a href="condicao-de-armazenagem-manual-do-usuario.html">Manual do usuário</a></li><li><a href="condicao-de-armazenagem-fluxos.html">Fluxos</a></li><li><a href="condicao-de-armazenagem-regras-de-negocio.html">Regras de negócio</a></li><li><a href="condicao-de-armazenagem-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Nível de Segurança</summary><ul><li><a href="nivel-de-seguranca-analise.html">Análise</a></li><li><a href="nivel-de-seguranca-manual-do-usuario.html">Manual do usuário</a></li><li><a href="nivel-de-seguranca-fluxos.html">Fluxos</a></li><li><a href="nivel-de-seguranca-regras-de-negocio.html">Regras de negócio</a></li><li><a href="nivel-de-seguranca-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Conta Corrente</summary><ul><li><a href="conta-corrente-analise.html">Análise</a></li><li><a href="conta-corrente-manual-do-usuario.html">Manual do usuário</a></li><li><a href="conta-corrente-fluxos.html">Fluxos</a></li><li><a href="conta-corrente-regras-de-negocio.html">Regras de negócio</a></li><li><a href="conta-corrente-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Tipo de Movimentação</summary><ul><li><a href="tipo-de-movimentacao-analise.html">Análise</a></li><li><a href="tipo-de-movimentacao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="tipo-de-movimentacao-fluxos.html">Fluxos</a></li><li><a href="tipo-de-movimentacao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="tipo-de-movimentacao-anvisa.html">Anvisa</a></li></ul></details></li></ul></details></li><li><details class="lat-menu-d"><summary>Menu Inventário</summary><ul><li><details class="lat-tela"><summary>Inventário</summary><ul><li><a href="inventario-analise.html">Análise</a></li><li><a href="inventario-manual-do-usuario.html">Manual do usuário</a></li><li><a href="inventario-fluxos.html">Fluxos</a></li><li><a href="inventario-regras-de-negocio.html">Regras de negócio</a></li><li><a href="inventario-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Inventário - Contagem</summary><ul><li><a href="inventario-contagem-analise.html">Análise</a></li><li><a href="inventario-contagem-manual-do-usuario.html">Manual do usuário</a></li><li><a href="inventario-contagem-fluxos.html">Fluxos</a></li><li><a href="inventario-contagem-regras-de-negocio.html">Regras de negócio</a></li><li><a href="inventario-contagem-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Inventário - Auditoria/justificativa</summary><ul><li><a href="inventario-auditoria-justificativa-analise.html">Análise</a></li><li><a href="inventario-auditoria-justificativa-manual-do-usuario.html">Manual do usuário</a></li><li><a href="inventario-auditoria-justificativa-fluxos.html">Fluxos</a></li><li><a href="inventario-auditoria-justificativa-regras-de-negocio.html">Regras de negócio</a></li><li><a href="inventario-auditoria-justificativa-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Inventário - Apuração</summary><ul><li><a href="inventario-apuracao-analise.html">Análise</a></li><li><a href="inventario-apuracao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="inventario-apuracao-fluxos.html">Fluxos</a></li><li><a href="inventario-apuracao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="inventario-apuracao-anvisa.html">Anvisa</a></li></ul></details></li></ul></details></li><li><details class="lat-menu-d"><summary>Menu Gestão Analítica</summary><ul><li><details class="lat-tela"><summary>Análise de Estoque</summary><ul><li><a href="analise-de-estoque-analise.html">Análise</a></li><li><a href="analise-de-estoque-manual-do-usuario.html">Manual do usuário</a></li><li><a href="analise-de-estoque-fluxos.html">Fluxos</a></li><li><a href="analise-de-estoque-regras-de-negocio.html">Regras de negócio</a></li><li><a href="analise-de-estoque-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Curva ABC</summary><ul><li><a href="curva-abc-analise.html">Análise</a></li><li><a href="curva-abc-manual-do-usuario.html">Manual do usuário</a></li><li><a href="curva-abc-fluxos.html">Fluxos</a></li><li><a href="curva-abc-regras-de-negocio.html">Regras de negócio</a></li><li><a href="curva-abc-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Pedido de Compra</summary><ul><li><a href="pedido-de-compra-analise.html">Análise</a></li><li><a href="pedido-de-compra-manual-do-usuario.html">Manual do usuário</a></li><li><a href="pedido-de-compra-fluxos.html">Fluxos</a></li><li><a href="pedido-de-compra-regras-de-negocio.html">Regras de negócio</a></li><li><a href="pedido-de-compra-anvisa.html">Anvisa</a></li></ul></details></li></ul></details></li><li><details class="lat-menu-d"><summary>Menu Relatórios</summary><ul><li><details class="lat-tela"><summary>Insumos Reprovados (RM36)</summary><ul><li><a href="insumos-reprovados-rm36-analise.html">Análise</a></li><li><a href="insumos-reprovados-rm36-manual-do-usuario.html">Manual do usuário</a></li><li><a href="insumos-reprovados-rm36-fluxos.html">Fluxos</a></li><li><a href="insumos-reprovados-rm36-regras-de-negocio.html">Regras de negócio</a></li><li><a href="insumos-reprovados-rm36-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Quarentena de Produto Acabado (RM18)</summary><ul><li><a href="quarentena-de-produto-acabado-rm18-analise.html">Análise</a></li><li><a href="quarentena-de-produto-acabado-rm18-manual-do-usuario.html">Manual do usuário</a></li><li><a href="quarentena-de-produto-acabado-rm18-fluxos.html">Fluxos</a></li><li><a href="quarentena-de-produto-acabado-rm18-regras-de-negocio.html">Regras de negócio</a></li><li><a href="quarentena-de-produto-acabado-rm18-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Relatório de Endereços (RM24)</summary><ul><li><a href="relatorio-de-enderecos-rm24-analise.html">Análise</a></li><li><a href="relatorio-de-enderecos-rm24-manual-do-usuario.html">Manual do usuário</a></li><li><a href="relatorio-de-enderecos-rm24-fluxos.html">Fluxos</a></li><li><a href="relatorio-de-enderecos-rm24-regras-de-negocio.html">Regras de negócio</a></li><li><a href="relatorio-de-enderecos-rm24-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Demonstrativo de Movimentação de Material (RC07)</summary><ul><li><a href="demonstrativo-de-movimentacao-de-material-rc07-analise.html">Análise</a></li><li><a href="demonstrativo-de-movimentacao-de-material-rc07-manual-do-usuario.html">Manual do usuário</a></li><li><a href="demonstrativo-de-movimentacao-de-material-rc07-fluxos.html">Fluxos</a></li><li><a href="demonstrativo-de-movimentacao-de-material-rc07-regras-de-negocio.html">Regras de negócio</a></li><li><a href="demonstrativo-de-movimentacao-de-material-rc07-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Material em Quarentena (RM17)</summary><ul><li><a href="material-em-quarentena-rm17-analise.html">Análise</a></li><li><a href="material-em-quarentena-rm17-manual-do-usuario.html">Manual do usuário</a></li><li><a href="material-em-quarentena-rm17-fluxos.html">Fluxos</a></li><li><a href="material-em-quarentena-rm17-regras-de-negocio.html">Regras de negócio</a></li><li><a href="material-em-quarentena-rm17-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Material Reservado (RM10)</summary><ul><li><a href="material-reservado-rm10-analise.html">Análise</a></li><li><a href="material-reservado-rm10-manual-do-usuario.html">Manual do usuário</a></li><li><a href="material-reservado-rm10-fluxos.html">Fluxos</a></li><li><a href="material-reservado-rm10-regras-de-negocio.html">Regras de negócio</a></li><li><a href="material-reservado-rm10-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Relatório de NMM (RC03)</summary><ul><li><a href="relatorio-de-nmm-rc03-analise.html">Análise</a></li><li><a href="relatorio-de-nmm-rc03-manual-do-usuario.html">Manual do usuário</a></li><li><a href="relatorio-de-nmm-rc03-fluxos.html">Fluxos</a></li><li><a href="relatorio-de-nmm-rc03-regras-de-negocio.html">Regras de negócio</a></li><li><a href="relatorio-de-nmm-rc03-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Relatório de Produtos Estocados(rc04)</summary><ul><li><a href="relatorio-de-produtos-estocados-rc04-analise.html">Análise</a></li><li><a href="relatorio-de-produtos-estocados-rc04-manual-do-usuario.html">Manual do usuário</a></li><li><a href="relatorio-de-produtos-estocados-rc04-fluxos.html">Fluxos</a></li><li><a href="relatorio-de-produtos-estocados-rc04-regras-de-negocio.html">Regras de negócio</a></li><li><a href="relatorio-de-produtos-estocados-rc04-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Demonstrativo Financeiro de Movimentação (RC07)</summary><ul><li><a href="demonstrativo-financeiro-de-movimentacao-rc07-analise.html">Análise</a></li><li><a href="demonstrativo-financeiro-de-movimentacao-rc07-manual-do-usuario.html">Manual do usuário</a></li><li><a href="demonstrativo-financeiro-de-movimentacao-rc07-fluxos.html">Fluxos</a></li><li><a href="demonstrativo-financeiro-de-movimentacao-rc07-regras-de-negocio.html">Regras de negócio</a></li><li><a href="demonstrativo-financeiro-de-movimentacao-rc07-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Relatório de Movimentação de Material (RC08)</summary><ul><li><a href="relatorio-de-movimentacao-de-material-rc08-analise.html">Análise</a></li><li><a href="relatorio-de-movimentacao-de-material-rc08-manual-do-usuario.html">Manual do usuário</a></li><li><a href="relatorio-de-movimentacao-de-material-rc08-fluxos.html">Fluxos</a></li><li><a href="relatorio-de-movimentacao-de-material-rc08-regras-de-negocio.html">Regras de negócio</a></li><li><a href="relatorio-de-movimentacao-de-material-rc08-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Relatório de Movimentação Mensal de Vendas de Medicamentos (RM03)</summary><ul><li><a href="relatorio-de-movimentacao-mensal-de-vendas-de-medicamentos-rm03-analise.html">Análise</a></li><li><a href="relatorio-de-movimentacao-mensal-de-vendas-de-medicamentos-rm03-manual-do-usuario.html">Manual do usuário</a></li><li><a href="relatorio-de-movimentacao-mensal-de-vendas-de-medicamentos-rm03-fluxos.html">Fluxos</a></li><li><a href="relatorio-de-movimentacao-mensal-de-vendas-de-medicamentos-rm03-regras-de-negocio.html">Regras de negócio</a></li><li><a href="relatorio-de-movimentacao-mensal-de-vendas-de-medicamentos-rm03-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Relatório de Movimentação Mensal de Insumos (RM14)</summary><ul><li><a href="relatorio-de-movimentacao-mensal-de-insumos-rm14-analise.html">Análise</a></li><li><a href="relatorio-de-movimentacao-mensal-de-insumos-rm14-manual-do-usuario.html">Manual do usuário</a></li><li><a href="relatorio-de-movimentacao-mensal-de-insumos-rm14-fluxos.html">Fluxos</a></li><li><a href="relatorio-de-movimentacao-mensal-de-insumos-rm14-regras-de-negocio.html">Regras de negócio</a></li><li><a href="relatorio-de-movimentacao-mensal-de-insumos-rm14-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Relação de Lotes - Reanálise</summary><ul><li><a href="relacao-de-lotes-reanalise-analise.html">Análise</a></li><li><a href="relacao-de-lotes-reanalise-manual-do-usuario.html">Manual do usuário</a></li><li><a href="relacao-de-lotes-reanalise-fluxos.html">Fluxos</a></li><li><a href="relacao-de-lotes-reanalise-regras-de-negocio.html">Regras de negócio</a></li><li><a href="relacao-de-lotes-reanalise-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Relatório - Listagem de Lotes (Kits)</summary><ul><li><a href="relatorio-listagem-de-lotes-kits-analise.html">Análise</a></li><li><a href="relatorio-listagem-de-lotes-kits-manual-do-usuario.html">Manual do usuário</a></li><li><a href="relatorio-listagem-de-lotes-kits-fluxos.html">Fluxos</a></li><li><a href="relatorio-listagem-de-lotes-kits-regras-de-negocio.html">Regras de negócio</a></li><li><a href="relatorio-listagem-de-lotes-kits-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Mapa de Movimentação de Material</summary><ul><li><a href="mapa-de-movimentacao-de-material-analise.html">Análise</a></li><li><a href="mapa-de-movimentacao-de-material-manual-do-usuario.html">Manual do usuário</a></li><li><a href="mapa-de-movimentacao-de-material-fluxos.html">Fluxos</a></li><li><a href="mapa-de-movimentacao-de-material-regras-de-negocio.html">Regras de negócio</a></li><li><a href="mapa-de-movimentacao-de-material-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Inventário do Mês</summary><ul><li><a href="inventario-do-mes-analise.html">Análise</a></li><li><a href="inventario-do-mes-manual-do-usuario.html">Manual do usuário</a></li><li><a href="inventario-do-mes-fluxos.html">Fluxos</a></li><li><a href="inventario-do-mes-regras-de-negocio.html">Regras de negócio</a></li><li><a href="inventario-do-mes-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Aquisição de Material</summary><ul><li><a href="aquisicao-de-material-analise.html">Análise</a></li><li><a href="aquisicao-de-material-manual-do-usuario.html">Manual do usuário</a></li><li><a href="aquisicao-de-material-fluxos.html">Fluxos</a></li><li><a href="aquisicao-de-material-regras-de-negocio.html">Regras de negócio</a></li><li><a href="aquisicao-de-material-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Consumo de Material</summary><ul><li><a href="consumo-de-material-analise.html">Análise</a></li><li><a href="consumo-de-material-manual-do-usuario.html">Manual do usuário</a></li><li><a href="consumo-de-material-fluxos.html">Fluxos</a></li><li><a href="consumo-de-material-regras-de-negocio.html">Regras de negócio</a></li><li><a href="consumo-de-material-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Reposição de Itens a Vencer (Kit)</summary><ul><li><a href="reposicao-de-itens-a-vencer-kit-analise.html">Análise</a></li><li><a href="reposicao-de-itens-a-vencer-kit-manual-do-usuario.html">Manual do usuário</a></li><li><a href="reposicao-de-itens-a-vencer-kit-fluxos.html">Fluxos</a></li><li><a href="reposicao-de-itens-a-vencer-kit-regras-de-negocio.html">Regras de negócio</a></li><li><a href="reposicao-de-itens-a-vencer-kit-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Planejamento de Kits - Relatório</summary><ul><li><a href="planejamento-de-kits-relatorio-analise.html">Análise</a></li><li><a href="planejamento-de-kits-relatorio-manual-do-usuario.html">Manual do usuário</a></li><li><a href="planejamento-de-kits-relatorio-fluxos.html">Fluxos</a></li><li><a href="planejamento-de-kits-relatorio-regras-de-negocio.html">Regras de negócio</a></li><li><a href="planejamento-de-kits-relatorio-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Análise de Componentes (Kit)</summary><ul><li><a href="analise-de-componentes-kit-analise.html">Análise</a></li><li><a href="analise-de-componentes-kit-manual-do-usuario.html">Manual do usuário</a></li><li><a href="analise-de-componentes-kit-fluxos.html">Fluxos</a></li><li><a href="analise-de-componentes-kit-regras-de-negocio.html">Regras de negócio</a></li><li><a href="analise-de-componentes-kit-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Reposição de Componentes do Kit</summary><ul><li><a href="reposicao-de-componentes-do-kit-analise.html">Análise</a></li><li><a href="reposicao-de-componentes-do-kit-manual-do-usuario.html">Manual do usuário</a></li><li><a href="reposicao-de-componentes-do-kit-fluxos.html">Fluxos</a></li><li><a href="reposicao-de-componentes-do-kit-regras-de-negocio.html">Regras de negócio</a></li><li><a href="reposicao-de-componentes-do-kit-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Agenda de Reanálise - Relatório</summary><ul><li><a href="agenda-de-reanalise-relatorio-analise.html">Análise</a></li><li><a href="agenda-de-reanalise-relatorio-manual-do-usuario.html">Manual do usuário</a></li><li><a href="agenda-de-reanalise-relatorio-fluxos.html">Fluxos</a></li><li><a href="agenda-de-reanalise-relatorio-regras-de-negocio.html">Regras de negócio</a></li><li><a href="agenda-de-reanalise-relatorio-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Entrada de Material - Relatório</summary><ul><li><a href="entrada-de-material-relatorio-analise.html">Análise</a></li><li><a href="entrada-de-material-relatorio-manual-do-usuario.html">Manual do usuário</a></li><li><a href="entrada-de-material-relatorio-fluxos.html">Fluxos</a></li><li><a href="entrada-de-material-relatorio-regras-de-negocio.html">Regras de negócio</a></li><li><a href="entrada-de-material-relatorio-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Saída de Material (Remessa)</summary><ul><li><a href="saida-de-material-remessa-analise.html">Análise</a></li><li><a href="saida-de-material-remessa-manual-do-usuario.html">Manual do usuário</a></li><li><a href="saida-de-material-remessa-fluxos.html">Fluxos</a></li><li><a href="saida-de-material-remessa-regras-de-negocio.html">Regras de negócio</a></li><li><a href="saida-de-material-remessa-anvisa.html">Anvisa</a></li></ul></details></li></ul></details></li><li><details class="lat-menu-d"><summary>Menu Kits</summary><ul><li><details class="lat-tela"><summary>Cadastro de Kits</summary><ul><li><a href="cadastro-de-kits-analise.html">Análise</a></li><li><a href="cadastro-de-kits-manual-do-usuario.html">Manual do usuário</a></li><li><a href="cadastro-de-kits-fluxos.html">Fluxos</a></li><li><a href="cadastro-de-kits-regras-de-negocio.html">Regras de negócio</a></li><li><a href="cadastro-de-kits-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Solicitação de Kits</summary><ul><li><a href="solicitacao-de-kits-analise.html">Análise</a></li><li><a href="solicitacao-de-kits-manual-do-usuario.html">Manual do usuário</a></li><li><a href="solicitacao-de-kits-fluxos.html">Fluxos</a></li><li><a href="solicitacao-de-kits-regras-de-negocio.html">Regras de negócio</a></li><li><a href="solicitacao-de-kits-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Controle de Kits</summary><ul><li><a href="controle-de-kits-analise.html">Análise</a></li><li><a href="controle-de-kits-manual-do-usuario.html">Manual do usuário</a></li><li><a href="controle-de-kits-fluxos.html">Fluxos</a></li><li><a href="controle-de-kits-regras-de-negocio.html">Regras de negócio</a></li><li><a href="controle-de-kits-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Parâmetros de Configuração (Kit)</summary><ul><li><a href="parametros-de-configuracao-kit-analise.html">Análise</a></li><li><a href="parametros-de-configuracao-kit-manual-do-usuario.html">Manual do usuário</a></li><li><a href="parametros-de-configuracao-kit-fluxos.html">Fluxos</a></li><li><a href="parametros-de-configuracao-kit-regras-de-negocio.html">Regras de negócio</a></li><li><a href="parametros-de-configuracao-kit-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Planejamento de Kits</summary><ul><li><a href="planejamento-de-kits-analise.html">Análise</a></li><li><a href="planejamento-de-kits-manual-do-usuario.html">Manual do usuário</a></li><li><a href="planejamento-de-kits-fluxos.html">Fluxos</a></li><li><a href="planejamento-de-kits-regras-de-negocio.html">Regras de negócio</a></li><li><a href="planejamento-de-kits-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Análise do Planejamento de Kits</summary><ul><li><a href="analise-do-planejamento-de-kits-analise.html">Análise</a></li><li><a href="analise-do-planejamento-de-kits-manual-do-usuario.html">Manual do usuário</a></li><li><a href="analise-do-planejamento-de-kits-fluxos.html">Fluxos</a></li><li><a href="analise-do-planejamento-de-kits-regras-de-negocio.html">Regras de negócio</a></li><li><a href="analise-do-planejamento-de-kits-anvisa.html">Anvisa</a></li></ul></details></li></ul></details></li><li><details class="lat-menu-d"><summary>Menu Regulatório</summary><ul><li><details class="lat-tela"><summary>Entrada de Material - Regulatório</summary><ul><li><a href="entrada-de-material-regulatorio-analise.html">Análise</a></li><li><a href="entrada-de-material-regulatorio-manual-do-usuario.html">Manual do usuário</a></li><li><a href="entrada-de-material-regulatorio-fluxos.html">Fluxos</a></li><li><a href="entrada-de-material-regulatorio-regras-de-negocio.html">Regras de negócio</a></li><li><a href="entrada-de-material-regulatorio-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Movimentações</summary><ul><li><a href="movimentacoes-analise.html">Análise</a></li><li><a href="movimentacoes-manual-do-usuario.html">Manual do usuário</a></li><li><a href="movimentacoes-fluxos.html">Fluxos</a></li><li><a href="movimentacoes-regras-de-negocio.html">Regras de negócio</a></li><li><a href="movimentacoes-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Consulta Disponibilidade</summary><ul><li><a href="consulta-disponibilidade-analise.html">Análise</a></li><li><a href="consulta-disponibilidade-manual-do-usuario.html">Manual do usuário</a></li><li><a href="consulta-disponibilidade-fluxos.html">Fluxos</a></li><li><a href="consulta-disponibilidade-regras-de-negocio.html">Regras de negócio</a></li><li><a href="consulta-disponibilidade-anvisa.html">Anvisa</a></li></ul></details></li></ul></details></li><li><details class="lat-menu-d"><summary>Fora do menu do Estoque</summary><ul><li><details class="lat-tela"><summary>Entradas de material, de produção e devolução (formulários)</summary><ul><li><a href="entradas-de-material-de-producao-e-devolucao-formularios-analise.html">Análise</a></li><li><a href="entradas-de-material-de-producao-e-devolucao-formularios-manual-do-usuario.html">Manual do usuário</a></li><li><a href="entradas-de-material-de-producao-e-devolucao-formularios-fluxos.html">Fluxos</a></li><li><a href="entradas-de-material-de-producao-e-devolucao-formularios-regras-de-negocio.html">Regras de negócio</a></li><li><a href="entradas-de-material-de-producao-e-devolucao-formularios-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Histórico do item, histórico do lote, etiquetas e relatórios de impressão</summary><ul><li><a href="historico-do-item-historico-do-lote-etiquetas-e-relatorios-de-impressao-analise.html">Análise</a></li><li><a href="historico-do-item-historico-do-lote-etiquetas-e-relatorios-de-impressao-manual-do-usuario.html">Manual do usuário</a></li><li><a href="historico-do-item-historico-do-lote-etiquetas-e-relatorios-de-impressao-fluxos.html">Fluxos</a></li><li><a href="historico-do-item-historico-do-lote-etiquetas-e-relatorios-de-impressao-regras-de-negocio.html">Regras de negócio</a></li><li><a href="historico-do-item-historico-do-lote-etiquetas-e-relatorios-de-impressao-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Liberação pelo CQ (página de relatório, vazia)</summary><ul><li><a href="liberacao-pelo-cq-pagina-de-relatorio-vazia-analise.html">Análise</a></li><li><a href="liberacao-pelo-cq-pagina-de-relatorio-vazia-manual-do-usuario.html">Manual do usuário</a></li><li><a href="liberacao-pelo-cq-pagina-de-relatorio-vazia-fluxos.html">Fluxos</a></li><li><a href="liberacao-pelo-cq-pagina-de-relatorio-vazia-regras-de-negocio.html">Regras de negócio</a></li><li><a href="liberacao-pelo-cq-pagina-de-relatorio-vazia-anvisa.html">Anvisa</a></li></ul></details></li><li><details class="lat-tela"><summary>Banco</summary><ul><li><a href="banco-analise.html">Análise</a></li><li><a href="banco-manual-do-usuario.html">Manual do usuário</a></li><li><a href="banco-fluxos.html">Fluxos</a></li><li><a href="banco-regras-de-negocio.html">Regras de negócio</a></li><li><a href="banco-anvisa.html">Anvisa</a></li></ul></details></li></ul></details></li></ul></div><div class="lat-grupo"><div class="lat-titulo">Regras e uso</div><ul><li><a href="regras-de-negocio.html">Regras de negócio</a></li><li><a href="matriz-de-permissoes.html">Matriz de permissões</a></li><li><a href="manual-do-usuario.html">Manual do usuário</a></li><li><a href="cadastros-de-apoio.html">Cadastros de apoio</a></li></ul></div><div class="lat-grupo"><div class="lat-titulo">ANVISA: norma e risco</div><ul><li><a href="conformidade-com-a-rdc-658-2022.html">Conformidade com a RDC 658/2022</a></li><li><a href="analise-de-risco.html">Análise de risco</a></li></ul></div><div class="lat-grupo"><div class="lat-titulo">Dados e integrações</div><ul><li><a href="modelo-de-dados-e-integracoes.html">Modelo de dados e integrações</a></li></ul></div><div class="lat-grupo"><div class="lat-titulo">Testes e defeitos</div><ul><li><a href="plano-de-testes.html">Plano de testes</a></li><li><a href="relatorio-de-testes.html">Relatório de testes</a></li><li><a href="defeitos-para-correcao.html">Defeitos para correção</a></li><li><a href="achados-de-seguranca.html">Achados de segurança</a></li></ul></div><div class="lat-grupo"><div class="lat-titulo">Fechamento</div><ul><li><a href="por-que-o-estoque-nao-esta-apto.html">Por que o Estoque não está apto</a></li><li><a href="dossie-de-homologacao.html">Dossiê de homologação</a></li></ul></div><div class="lat-secao">iLabPharma Novo</div><div class="lat-grupo lat-atual"><ul><li><a href="cadastros-entenda-o-menu-versao-nova.html">Cadastros: entenda o menu (versão nova)</a></li><li><a href="cadastros-visao-geral-versao-nova.html">Cadastros: visão geral (versão nova)</a></li><li><a href="estoque-entenda-o-menu-versao-nova.html">Estoque: entenda o menu (versão nova)</a></li><li><a href="estoque-visao-geral-versao-nova.html">Estoque: visão geral (versão nova)</a></li><li><a href="inventario-entenda-o-menu-versao-nova.html">Inventário: entenda o menu (versão nova)</a></li><li><a href="inventario-visao-geral-versao-nova.html">Inventário: visão geral (versão nova)</a></li><li><a href="gestao-analitica-entenda-o-menu-versao-nova.html">Gestão analítica: entenda o menu (versão nova)</a></li><li><a href="gestao-analitica-visao-geral-versao-nova.html">Gestão analítica: visão geral (versão nova)</a></li><li><a href="relatorios-entenda-o-menu-versao-nova.html">Relatórios: entenda o menu (versão nova)</a></li><li><a href="relatorios-visao-geral-versao-nova.html">Relatórios: visão geral (versão nova)</a></li><li><a href="kits-entenda-o-menu-versao-nova.html">Kits: entenda o menu (versão nova)</a></li><li><a href="kits-visao-geral-versao-nova.html">Kits: visão geral (versão nova)</a></li><li><a href="regulatorio-entenda-o-menu-versao-nova.html">Regulatório: entenda o menu (versão nova)</a></li><li><a href="regulatorio-visao-geral-versao-nova.html">Regulatório: visão geral (versão nova)</a></li><li><a href="dossie-de-homologacao-da-versao-nova.html">Dossiê de homologação da versão nova</a></li><li><a href="resumo-executivo-da-versao-nova.html">Resumo executivo da versão nova</a></li><li><a href="cadastros-dossie-de-homologacao.html">Cadastros: dossiê de homologação</a></li><li><a href="cadastros-resumo-executivo.html">Cadastros: resumo executivo</a></li><li><a href="cadastros-regras-de-negocio.html">Cadastros: regras de negócio</a></li><li><a href="cadastros-analise-de-requisitos.html">Cadastros: análise de requisitos</a></li><li><a href="cadastros-manual-do-usuario.html">Cadastros: manual do usuário</a></li><li><a href="cadastros-aderencia-a-anvisa.html">Cadastros: aderência à ANVISA</a></li><li><a href="cadastros-comparacao-com-o-legado.html">Cadastros: comparação com o legado</a></li><li><a href="cadastros-pendencias.html">Cadastros: pendências</a></li><li><a href="levantamento-do-menu-do-estoque-19-11-2026.html">Levantamento do menu do Estoque (19/11/2026)</a></li><li><a href="manual-da-versao-nova-por-tela.html">Manual da versão nova, por tela</a></li><li><a href="situacao-na-versao-nova.html">Situação na versão nova</a></li><li><a href="fluxo-de-ponta-a-ponta-recebimento-em-quarentena-ate-a-liberacao-do-lote-principal-estoque-e-cq.html" aria-current=page>Fluxo de ponta a ponta: recebimento em quarentena até a liberação do lote (Principal, Estoque e CQ)</a></li><li><a href="resultado-do-fluxo-de-ponta-a-ponta-10-12-2026.html">Resultado do fluxo de ponta a ponta (10/12/2026)</a></li></ul></div><div class="lat-secao">Ideal</div><div class="lat-grupo"><div class="lat-titulo">O ideal: como deve funcionar</div><ul><li><a href="o-estoque-ideal.html">O Estoque ideal</a></li><li><a href="o-estoque-entre-os-modulos-as-travas.html">O Estoque entre os módulos: as travas</a></li></ul></div><div class="lat-grupo"><div class="lat-titulo">Requisitos da versão corrigida</div><ul><li><a href="analise-de-requisitos.html">Análise de requisitos</a></li><li><a href="requisitos-da-nova-versao-rascunho.html">Requisitos da nova versão (rascunho)</a></li></ul></div>
+  </aside>
+  <main class="doc" id="conteudo">
+    <nav class="trilha" aria-label="Você está em"><a href="../../index.html">Início</a> › <a href="index.html">Estoque</a> › <a class="sit-trilha" href="novo.html" style="--cor:#1f6feb">Novo</a> › <span>iLabPharma Novo</span></nav>
+    <div class="onde-estou" aria-label="Onde você está no roteiro"><span>iLabPharma Novo</span><span>documento 597 de 602</span><div class="prog-doc"><i style="width:99%"></i></div></div>
+    <header class="doc-cabecalho">
+      <h1>Fluxo de ponta a ponta: recebimento em quarentena até a liberação do lote (Principal, Estoque e CQ)</h1>
+      <div class="doc-acoes"><button class="botao botao-secundario" type="button" onclick="window.print()">⎙ Imprimir</button></div>
+      
+    </header>
+    
+    <article class="texto">
+<h2 id="objetivo">Objetivo</h2>
+<p>Testar, <strong>de ponta a ponta e na versão nova</strong>, o caminho de um lote de matéria-prima: do cadastro dos usuários e da estrutura do estoque, passando pelo recebimento, pela quarentena e pela análise do Controle da Qualidade, até o <strong>lote aprovado disponível para uso</strong> (e, no desvio, o lote reprovado segregado).</p>
+<p>O teste atravessa <strong>três módulos</strong>: Principal (quem pode fazer o quê), Estoque (recebimento, quarentena, movimentação) e Controle da Qualidade (amostragem, análise, laudo). O que se quer saber: <strong>a corrente fecha?</strong> Onde ela quebra, com qual mensagem e em qual passo.</p>
+<p>Este documento <strong>complementa</strong> os fluxos da equipe (<code>Documentação/LabMedSys - Fluxo Recebimento de materiais.docx</code> e <code>LabMedSys - Fluxo Estoque quarentena.docx</code>) e o conferido no legado (<code>homologacao/3.estoque/fluxos/recebimento-quarentena-conferencia.md</code>). O que vem dos fluxos da equipe está como <strong>Fluxo da equipe</strong>; o que vem do código ou dos testes anteriores está como <strong>Extraído</strong>; o que depende da prática da área está como <strong>a validar</strong>.</p>
+<h2 id="escopo">Escopo</h2>
+<ul>
+<li><strong>Dentro:</strong> preparação (usuários, perfis, estrutura, item, parâmetros do CQ), inspeção veicular, recebimento, autorização, conferência, endereçamento em quarentena, solicitação de análise, amostragem e pesagem, análise, laudo, etiqueta, chegada do resultado ao lote, movimentação da quarentena e consulta final, mais os desvios (reprovação, resultado fora da especificação, validade vencida, fornecedor reprovado, separação de funções).</li>
+<li><strong>Fora:</strong> reanálise e revalidação, solicitação e atendimento à produção, saída, remessa, inventário (outros fluxos).</li>
+</ul>
+<p><strong>Nomes das telas:</strong> como aparecem no alto de cada tela.</p>
+<h2 id="visao-geral-do-processo">Visão geral do processo</h2>
+<figure><a href="../img/estoque/recebimento-quarentena-ponta-a-ponta-fluxograma.png" target="_blank" rel="noopener"><img src="../img/estoque/recebimento-quarentena-ponta-a-ponta-fluxograma.png" alt="Workflow do recebimento de material em quarentena" loading="lazy"></a><figcaption>Workflow do recebimento de material em quarentena · clique para ampliar</figcaption></figure>
+
+<p>Um item configurado com <strong>controle de quarentena</strong> entra no estoque por um <strong>local de quarentena</strong>. Ao ser endereçado, gera sozinho a <strong>solicitação de análise</strong> no Controle da Qualidade. O CQ programa a amostragem, a amostra é pesada no Estoque, a análise é feita e o <strong>laudo</strong> aprova ou reprova. O resultado volta ao lote no Estoque, e só então o lote pode sair da quarentena para um local comum (aprovado) ou para o refugo (reprovado).</p>
+<h2 id="estado-conhecido-da-versao-nova-antes-de-testar">Estado conhecido da versão nova (antes de testar)</h2>
+<p>O levantamento do menu de 19/11/2026 e as rodadas anteriores mostram que <strong>o começo da corrente pode não ter tela</strong>:</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Etapa</th>
+<th>Situação conhecida</th>
+<th>Como o teste trata</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Checklist de Inspeção Veicular, Recebimento de Material, Conferência de Recebimento, Endereçamento de Material</td>
+<td>Telas provisórias ("Tela em integração" ou cartão "API conectada"), em 19/11/2026</td>
+<td>O robô <strong>abre cada uma e registra o que existe hoje</strong>. Se continuar provisória, o caso fica <strong>Bloqueado no teste</strong> com a captura, e a corrente segue pelo <strong>Caminho B</strong></td>
+</tr>
+<tr>
+<td>Autorização do recebimento</td>
+<td>DV-EST-N-002 e DV-EST-N-019 (Crítica): não executa; configuração <code>Integracoes:Principal:BaseUrl</code></td>
+<td>Registrar a mensagem exata</td>
+</tr>
+<tr>
+<td>Entrada de Material - Outras</td>
+<td>Gera a solicitação de análise (DV-EST-N-121, corrigido em 09/12/2026)</td>
+<td><strong>Caminho B</strong>: cria o lote em quarentena por aqui</td>
+</tr>
+<tr>
+<td>Resultado do laudo no lote</td>
+<td>DV-CQ-N-081 (Crítica): o resultado não chega ao lote</td>
+<td>Conferir se chega; registrar</td>
+</tr>
+<tr>
+<td>Registro de Amostragem</td>
+<td>DV-CQ-N-043 e N-067 (Crítica): não grava</td>
+<td>Registrar; tentar o outro perfil</td>
+</tr>
+</tbody>
+</table></div>
+<p><strong>Caminho A</strong> é o do fluxo da equipe (recebimento, autorização, conferência, endereçamento). <strong>Caminho B</strong> cria o lote em quarentena pela <strong>Entrada de Material - Outras</strong> (e, se a tela só abrir por endereço, registrar isso). O robô tenta o A primeiro; onde o A não passa, <strong>registra o bloqueio e segue pelo B</strong>, para o resto da corrente poder ser testada.</p>
+<h2 id="papeis-de-teste-principal">Papéis de teste (Principal)</h2>
+<p>O robô cria, pelo Principal, contas de teste com prefixo <code>T.FRQ</code> (um login por papel; as senhas ficam só nas variáveis de ambiente, nunca em arquivo):</p>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Papel</th>
+<th>Perfil / função necessária</th>
+<th>Usado em</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Administrador do fluxo</td>
+<td>Administrador (conta própria do robô)</td>
+<td>Preparação</td>
+</tr>
+<tr>
+<td>Almoxarife</td>
+<td>Estoque: recebimento, conferência, endereçamento, movimentação, pesagem</td>
+<td>Recebimento e liberação</td>
+</tr>
+<tr>
+<td>Autorizador</td>
+<td>Estoque: autorizar recebimento (outro usuário que o almoxarife)</td>
+<td>Autorização</td>
+</tr>
+<tr>
+<td>Analista do CQ</td>
+<td>CQ: amostragem, programação e registro de análise; <strong>com</strong> função profissional</td>
+<td>Quarentena</td>
+</tr>
+<tr>
+<td>Aprovador do laudo</td>
+<td>CQ: Emissão Laudo Final; função equivalente a "Chefe de Subdivisão" (a validar)</td>
+<td>Laudo</td>
+</tr>
+<tr>
+<td>Sem função profissional</td>
+<td>Perfil do CQ <strong>sem</strong> função profissional</td>
+<td>Desvio de segregação</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="descricao-funcional-das-etapas">Descrição funcional das etapas</h2>
+<h3 id="1-preparacao-principal">1. Preparação (Principal)</h3>
+<p><strong>Regras (Fluxo da equipe):</strong> RN001 deve existir um Grupo de Usuário no Principal; RN003 o grupo deve estar associado ao almoxarifado.</p>
+<p><strong>Telas:</strong> Principal: Grupo de Usuário, Perfil, Conta usuário, Profissional (e funções profissionais).</p>
+<h3 id="2-estrutura-e-parametros-estoque-e-cq">2. Estrutura e parâmetros (Estoque e CQ)</h3>
+<p><strong>Regras (Fluxo da equipe):</strong> almoxarifado ativo e ligado a um grupo de usuário; local de armazenagem com <strong>Local de Quarentena</strong> marcado e endereço (rua, coluna, andar) único; item ligado a subgrupo, com <strong>Controle de Quarentena</strong>, <strong>Análise Físico-Química</strong> e <strong>Análise Microbiológica</strong>, lote e validade, e almoxarifado em "Almoxarifados (Movimentação)"; CQ com Verificação de Amostragem, Regra de Amostragem (tipo de análise, cálculo, tolerância, unidade) e Regra de Análise ativas.</p>
+<p><strong>Telas:</strong> Estoque: Almoxarifado, Grupo de Usuário - Almoxarifado, Local de Armazenagem, Estoque (Rua), Estoque (Coluna), Estoque (Andar), Endereço do Estoque, Grupo de Itens, Subgrupo de Itens, Item. CQ: Verificação de Amostragens, Regra Amostragem, Regra de Análise.</p>
+<h3 id="3-recebimento-estoque">3. Recebimento (Estoque)</h3>
+<p><strong>Regras:</strong>
+- <strong>Fluxo da equipe:</strong> só inspeções <strong>aprovadas</strong> podem ser ligadas ao recebimento; o recebimento só começa depois da aprovação, quando exigida; toda carga passa pela conferência antes da entrada.
+- <strong>Extraído (legado):</strong> a autorização exige login e senha de <strong>outro</strong> usuário e registra data e autorizador; o lote é informado pelo operador, com validade; a conferência pede assinatura (login, senha, justificativa); o endereçamento gera a solicitação de análise.
+- <strong>Pela norma (RDC 658/2022 e integridade de dados):</strong> validade vencida e fornecedor reprovado não devem ser aceitos sem alerta; autorização e conferência só por quem tem permissão; cada etapa com usuário, data e hora.</p>
+<p><strong>Telas:</strong> Checklist de Inspeção Veicular, Recebimento de Material, Conferência de Recebimento, Endereçamento de Material (todas a confirmar se são reais ou provisórias).</p>
+<h3 id="4-quarentena-controle-da-qualidade">4. Quarentena (Controle da Qualidade)</h3>
+<p><strong>Regras (Fluxo da equipe):</strong> a entrada em endereço de quarentena gera a solicitação de análise conforme os controles do item (físico-química, microbiológica ou ambas); a programação de amostragem identifica tipo, item, lote, quantidade, data e responsável; enquanto a amostra não for retirada e pesada pelo Estoque, a análise não conclui.</p>
+<p><strong>Telas:</strong> CQ: Solicitação de Análise, Programação de Solicitação de Análise, Priorização de Solicitação de Análise, Programação de Amostragem, Amostragens Pendentes (e Visão Administrador), Programação de Análise, Consultar Análise Programada, Emissão Laudo Final, Gerar Etiquetas. Estoque: Central de Pesagem.</p>
+<h3 id="5-liberacao-estoque">5. Liberação (Estoque)</h3>
+<p><strong>Regras (Fluxo da equipe):</strong> o material liberado é retirado do endereço de quarentena e levado para o endereço de uso. <strong>Extraído (legado):</strong> aprovado só vai para local comum, reprovado só para refugo, mas a garantia era só da lista da tela. <strong>A validar:</strong> liberação do lote por pessoa designada (RDC 658/2022, art. 8º, XV).</p>
+<p><strong>Telas:</strong> Estoque: Movimentação de Quarentena, Disponibilidade de Estoque, Histórico do Lote, Material em Quarentena (RM17).</p>
+<h2 id="casos-de-teste">Casos de teste</h2>
+<p><strong>Identificador:</strong> <code>CT-FRQ-nnn</code> (FRQ = fluxo de recebimento em quarentena). <strong>Resultado esperado</strong> é o da norma e do fluxo da equipe; a coluna <strong>Defeito conhecido</strong> diz o que a versão nova já mostrou. Se o resultado for diferente do esperado, vira defeito; se o caso não puder ser executado, é <strong>Bloqueado no teste</strong>, com o erro exato (regra de 31/10/2026).</p>
+<h3 id="a-preparacao">A. Preparação</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Módulo</th>
+<th>O que fazer</th>
+<th>Esperado</th>
+<th>Defeito conhecido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT-FRQ-001</td>
+<td>Principal</td>
+<td>Criar o grupo de usuário, os perfis e as seis contas de teste dos papéis</td>
+<td>Contas criadas; cada uma entra e vê só o que o perfil permite</td>
+<td>Acesso por perfil: DV-EST-N-001</td>
+</tr>
+<tr>
+<td>CT-FRQ-002</td>
+<td>Estoque</td>
+<td>Almoxarifado, ligado ao grupo de usuário; local de quarentena, local comum e refugo; endereços</td>
+<td>Estrutura criada e visível ao grupo</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CT-FRQ-003</td>
+<td>Estoque</td>
+<td>Grupo, subgrupo e item com quarentena, físico-química e microbiológica, lote e validade</td>
+<td>Item grava com os controles</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CT-FRQ-004</td>
+<td>CQ</td>
+<td>Verificação de Amostragens, Regra Amostragem e Regra de Análise ativas para o item</td>
+<td>Regras gravadas</td>
+<td>DV-CQ-N-016, N-082 (faixa inválida aceita)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="b-recebimento-caminho-a">B. Recebimento (Caminho A)</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Módulo</th>
+<th>O que fazer</th>
+<th>Esperado</th>
+<th>Defeito conhecido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT-FRQ-010</td>
+<td>Estoque</td>
+<td>Abrir Checklist de Inspeção Veicular, Recebimento, Conferência e Endereçamento e registrar se cada tela é real ou provisória</td>
+<td>Cada tela abre e funciona</td>
+<td>Provisórias em 19/11/2026</td>
+</tr>
+<tr>
+<td>CT-FRQ-011</td>
+<td>Estoque</td>
+<td>Checklist aprovado para o veículo</td>
+<td>Gravado com as respostas</td>
+<td>DV-EST-004 (legado)</td>
+</tr>
+<tr>
+<td>CT-FRQ-012</td>
+<td>Estoque</td>
+<td>Checklist <strong>reprovado</strong>; procurar no Recebimento</td>
+<td>Não pode ser usado</td>
+<td>Legado aceitava</td>
+</tr>
+<tr>
+<td>CT-FRQ-013</td>
+<td>Estoque</td>
+<td>Recebimento com nota fiscal, item e lote (validade futura)</td>
+<td>Recebimento aguarda autorização</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CT-FRQ-014</td>
+<td>Estoque</td>
+<td>Lote com validade <strong>vencida</strong> e com validade em branco</td>
+<td>Recusa ou alerta; nunca gravar 31/12/2099 em silêncio</td>
+<td>DV-EST-N-034</td>
+</tr>
+<tr>
+<td>CT-FRQ-015</td>
+<td>Estoque</td>
+<td>Fornecedor reprovado na avaliação</td>
+<td>Alerta ou recusa</td>
+<td>DV-EST-N-034</td>
+</tr>
+<tr>
+<td>CT-FRQ-016</td>
+<td>Estoque</td>
+<td><strong>Autorizar</strong> com o Autorizador (login e senha de outro usuário)</td>
+<td>Autorizado, com data e autorizador</td>
+<td>DV-EST-N-002, N-019 (Crítica)</td>
+</tr>
+<tr>
+<td>CT-FRQ-017</td>
+<td>Estoque</td>
+<td>Autorizar com o mesmo usuário que recebeu; com usuário sem permissão</td>
+<td>Recusa nos dois</td>
+<td>DV-EST-009 (legado)</td>
+</tr>
+<tr>
+<td>CT-FRQ-018</td>
+<td>Estoque</td>
+<td><strong>Conferência</strong> com assinatura; depois com quantidade diferente da nota</td>
+<td>Conferido; divergência impede finalizar</td>
+<td>DV-EST-N-012 (Crítica)</td>
+</tr>
+<tr>
+<td>CT-FRQ-019</td>
+<td>Estoque</td>
+<td><strong>Endereçar</strong> o lote no local de quarentena</td>
+<td>Lote em quarentena; solicitação criada no CQ</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CT-FRQ-020</td>
+<td>Estoque</td>
+<td>Endereçar item de quarentena em local comum</td>
+<td>Não aparece na lista (e é recusado se forçado)</td>
+<td>Só na tela (legado)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="c-entrada-alternativa-caminho-b-se-o-a-nao-passar">C. Entrada alternativa (Caminho B, se o A não passar)</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Módulo</th>
+<th>O que fazer</th>
+<th>Esperado</th>
+<th>Defeito conhecido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT-FRQ-030</td>
+<td>Estoque</td>
+<td>Entrada de Material - Outras com o item de quarentena, no local de quarentena</td>
+<td>Entrada gravada; lote em quarentena</td>
+<td>DV-EST-N-121 (corrigido)</td>
+</tr>
+<tr>
+<td>CT-FRQ-031</td>
+<td>CQ</td>
+<td>Conferir se a solicitação de análise nasceu, com os tipos do item</td>
+<td>Solicitação presente (físico-química e microbiológica)</td>
+<td>DV-CQ-N-097 (corrigido)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="d-quarentena-cq">D. Quarentena (CQ)</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Módulo</th>
+<th>O que fazer</th>
+<th>Esperado</th>
+<th>Defeito conhecido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT-FRQ-040</td>
+<td>CQ</td>
+<td>Programação e Priorização da solicitação</td>
+<td>Lista e prioriza</td>
+<td>DV-CQ-N-001, N-061 (corrigidos)</td>
+</tr>
+<tr>
+<td>CT-FRQ-041</td>
+<td>CQ</td>
+<td>Programação de Amostragem com responsável</td>
+<td>Programada; responsável oferecido</td>
+<td>DV-CQ-N-042 (corrigido); N-066, N-240</td>
+</tr>
+<tr>
+<td>CT-FRQ-042</td>
+<td>CQ</td>
+<td>Amostragens Pendentes: registrar a amostragem</td>
+<td>Grava, com usuário e data</td>
+<td>DV-CQ-N-043, N-067 (Crítica)</td>
+</tr>
+<tr>
+<td>CT-FRQ-043</td>
+<td>Estoque</td>
+<td>Central de Pesagem: pesar a amostra; conferir o saldo do lote</td>
+<td>Saldo <strong>diminui</strong> pela amostra</td>
+<td>DV-CQ-N-201 (aumenta, em partes)</td>
+</tr>
+<tr>
+<td>CT-FRQ-044</td>
+<td>CQ</td>
+<td>Programação de Análise e registro do resultado dentro da especificação</td>
+<td>Resultado gravado com responsável</td>
+<td>DV-CQ-N-060 (corrigido)</td>
+</tr>
+<tr>
+<td>CT-FRQ-045</td>
+<td>CQ</td>
+<td>Resultado <strong>fora</strong> da especificação</td>
+<td>Sinalizado; exige observação</td>
+<td>DV-CQ-N-203</td>
+</tr>
+<tr>
+<td>CT-FRQ-046</td>
+<td>CQ</td>
+<td>Log da análise e do laudo</td>
+<td>Mostra quem fez e quando</td>
+<td>DV-CQ-N-080, N-209</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="e-laudo-e-liberacao">E. Laudo e liberação</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Módulo</th>
+<th>O que fazer</th>
+<th>Esperado</th>
+<th>Defeito conhecido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT-FRQ-050</td>
+<td>CQ</td>
+<td>Emissão do Laudo Final: <strong>aprovar</strong> com o Aprovador, validade futura</td>
+<td>Laudo aprovado; etiqueta emitida</td>
+<td>DV-CQ-N-076 (corrigido)</td>
+</tr>
+<tr>
+<td>CT-FRQ-051</td>
+<td>CQ</td>
+<td>Aprovar com usuário <strong>sem função profissional</strong>; com o próprio analista</td>
+<td>Recusa (separação de funções)</td>
+<td>DV-CQ-N-110, N-205</td>
+</tr>
+<tr>
+<td>CT-FRQ-052</td>
+<td>CQ</td>
+<td>Aprovar laudo com resultado fora da especificação</td>
+<td>Recusa ou exige justificativa</td>
+<td>DV-CQ-N-204</td>
+</tr>
+<tr>
+<td>CT-FRQ-053</td>
+<td>CQ</td>
+<td>Depois de reprovar, tentar aprovar o mesmo laudo</td>
+<td>Recusa</td>
+<td>DV-CQ-N-078</td>
+</tr>
+<tr>
+<td>CT-FRQ-054</td>
+<td>Estoque</td>
+<td>O resultado do laudo chega ao lote <strong>sem clique manual</strong></td>
+<td>Lote aprovado no Estoque</td>
+<td>DV-CQ-N-081 (Crítica)</td>
+</tr>
+<tr>
+<td>CT-FRQ-055</td>
+<td>Estoque</td>
+<td>Movimentação de Quarentena do lote aprovado para o local comum</td>
+<td>Só locais comuns; laudo e resultado visíveis</td>
+<td>Só na tela (legado)</td>
+</tr>
+<tr>
+<td>CT-FRQ-056</td>
+<td>Estoque</td>
+<td>Antes do laudo, tentar mover para local comum</td>
+<td>Recusa</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CT-FRQ-057</td>
+<td>Estoque</td>
+<td>Disponibilidade de Estoque e Material em Quarentena (RM17)</td>
+<td>Lote disponível; some da quarentena; valores iguais na grade e no PDF</td>
+<td>DV-EST-N-161</td>
+</tr>
+<tr>
+<td>CT-FRQ-058</td>
+<td>Estoque</td>
+<td>Histórico do Lote</td>
+<td>Recebimento, autorização, conferência, endereçamento, amostragem, laudo e movimentação, com usuários e horários</td>
+<td>DV-CQ-N-080</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="f-desvio-reprovacao">F. Desvio: reprovação</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Módulo</th>
+<th>O que fazer</th>
+<th>Esperado</th>
+<th>Defeito conhecido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT-FRQ-060</td>
+<td>CQ</td>
+<td>Segundo lote: reprovar o laudo, com e sem justificativa</td>
+<td>Exige motivo</td>
+<td>DV-EST-027, 029 (legado)</td>
+</tr>
+<tr>
+<td>CT-FRQ-061</td>
+<td>Estoque</td>
+<td>Lote reprovado: some da movimentação e do atendimento; só vai ao refugo</td>
+<td>Bloqueado e segregado</td>
+<td>—</td>
+</tr>
+<tr>
+<td>CT-FRQ-062</td>
+<td>CQ</td>
+<td>Reanálise a partir do reprovado</td>
+<td>Mantém o laudo anterior</td>
+<td>DV-CQ-N-206 (fora do escopo; só registrar se aparecer)</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="g-rastreabilidade-e-integridade-todas-as-etapas">G. Rastreabilidade e integridade (todas as etapas)</h3>
+<div class="tabela"><table>
+<thead>
+<tr>
+<th>Caso</th>
+<th>Módulo</th>
+<th>O que fazer</th>
+<th>Esperado</th>
+<th>Defeito conhecido</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CT-FRQ-070</td>
+<td>Todos</td>
+<td>Para cada etapa, conferir usuário, data e hora no histórico</td>
+<td>Nenhuma etapa sem responsável</td>
+<td>DV-EST-N-021 e outros</td>
+</tr>
+<tr>
+<td>CT-FRQ-071</td>
+<td>Todos</td>
+<td>Em cada etapa, trocar de usuário sem permissão e repetir</td>
+<td>Recusa com mensagem clara</td>
+<td>DV-EST-N-001</td>
+</tr>
+<tr>
+<td>CT-FRQ-072</td>
+<td>Todos</td>
+<td>Comparar o que cada módulo mostra do mesmo lote (item, lote, quantidade, validade, situação)</td>
+<td>Valores iguais nos três</td>
+<td>DV-CQ-N-112</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="pontos-para-validar-com-a-area">Pontos para validar com a área</h2>
+<ul>
+<li>Qual função, no Principal, equivale ao "revisor" do laudo (no legado, "48 CQ - Chefe de Subdivisão").</li>
+<li>Se o recebimento exige aprovação <strong>antes</strong> da descarga (o código só tem a autorização depois).</li>
+<li>Liberação do lote por pessoa designada (RDC 658/2022, art. 8º, XV): a aprovação do laudo basta?</li>
+</ul>
+    </article>
+    <nav class="anterior-proximo" aria-label="Anterior e próximo"><a class="ap ap-ant" href="situacao-na-versao-nova.html"><small>← Anterior</small><strong>Situação na versão nova</strong></a><a class="ap ap-prox" href="resultado-do-fluxo-de-ponta-a-ponta-10-12-2026.html"><small>Próximo →</small><strong>Resultado do fluxo de ponta a ponta (10/12/2026)</strong></a></nav>
+  </main>
+  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#objetivo">Objetivo</a></li><li><a href="#escopo">Escopo</a></li><li><a href="#visao-geral-do-processo">Visão geral do processo</a></li><li><a href="#estado-conhecido-da-versao-nova-antes-de-testar">Estado conhecido da versão nova (antes de testar)</a></li><li><a href="#papeis-de-teste-principal">Papéis de teste (Principal)</a></li><li><a href="#descricao-funcional-das-etapas">Descrição funcional das etapas</a></li><li class="sub"><a href="#1-preparacao-principal">1. Preparação (Principal)</a></li><li class="sub"><a href="#2-estrutura-e-parametros-estoque-e-cq">2. Estrutura e parâmetros (Estoque e CQ)</a></li><li class="sub"><a href="#3-recebimento-estoque">3. Recebimento (Estoque)</a></li><li class="sub"><a href="#4-quarentena-controle-da-qualidade">4. Quarentena (Controle da Qualidade)</a></li><li class="sub"><a href="#5-liberacao-estoque">5. Liberação (Estoque)</a></li><li><a href="#casos-de-teste">Casos de teste</a></li><li class="sub"><a href="#a-preparacao">A. Preparação</a></li><li class="sub"><a href="#b-recebimento-caminho-a">B. Recebimento (Caminho A)</a></li><li class="sub"><a href="#c-entrada-alternativa-caminho-b-se-o-a-nao-passar">C. Entrada alternativa (Caminho B, se o A não passar)</a></li><li class="sub"><a href="#d-quarentena-cq">D. Quarentena (CQ)</a></li><li class="sub"><a href="#e-laudo-e-liberacao">E. Laudo e liberação</a></li><li class="sub"><a href="#f-desvio-reprovacao">F. Desvio: reprovação</a></li><li class="sub"><a href="#g-rastreabilidade-e-integridade-todas-as-etapas">G. Rastreabilidade e integridade (todas as etapas)</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li></ul></nav>
+</div>
+<footer class="rodape">
+  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 10/12/2026</div>
+  <div>Os documentos descrevem o sistema legado entregue pelo fornecedor, com todos os defeitos encontrados, inclusive os de acesso e segurança. Senhas, logins e endereços de servidor não são publicados.</div>
+</footer>
+<script src="../../portal/portal.js"></script>
+</body></html>
