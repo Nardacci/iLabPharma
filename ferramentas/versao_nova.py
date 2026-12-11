@@ -497,7 +497,7 @@ SECOES_ABA = {
     "manual-do-usuario": ["Para que serve", "Antes de começar", "Passo a passo", "Ícones e botões da lista", "Botões e ações", "Mensagens do sistema"],
     "regras-de-negocio": ["O que acontece ao confirmar ou salvar", "O que o sistema recusa", "Campos da tela", "Quem pode usar"],
     "fluxos": ["Quem usa e em que etapa do processo"],
-    "analise": ["Cuidados e falhas conhecidas", "Diferenças em relação ao legado", "Pontos para validar com a área", "Prints que faltam"],
+    "analise": ["Para que serve", "Quem usa e em que etapa do processo", "Cuidados e falhas conhecidas", "Diferenças em relação ao legado", "Pontos para validar com a área", "Prints que faltam"],
     "passo-a-passo": ["Passo a passo"],
 }
 

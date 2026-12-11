@@ -45,6 +45,34 @@
 <blockquote>
 <p><strong>Testado parcialmente em 19/11/2026</strong> (rodada <code>execucao/2026-11-19-pista-b/</code>, com a conta de administrador). Tudo o que está abaixo <strong>sem</strong> a marca "do legado" foi visto na tela. O que depende de uma balança cadastrada <strong>não foi possível testar</strong> e está marcado <strong>Bloqueado no teste</strong>, com o motivo (DV-EST-N-110). A marca <strong>(API nova)</strong> = código do servidor, foto de 17/11/2026, ainda não visto na tela; <strong>(do legado; a confirmar na versão nova)</strong> = manual do legado. <strong>Correções feitas em 19/11/2026 ao rascunho da nuvem:</strong> (1) quem <strong>gera a pesagem</strong> é a marca <strong>"Obrigar Pesagem (Saída)"</strong> do <strong>Item</strong>, no Atendimento; a "diferença de pesagem" do Grupo e do Subgrupo é só a tolerância em %, e não gera a pesagem; (2) o <strong>Nº do Lacre é obrigatório</strong> no volume; (3) o filtro <strong>Código</strong> só encontra o código inteiro (por exemplo <code>0000001/26</code>); (4) o volume mostra <strong>Tag Balança, Nº do Lacre, Data da Pesagem, Responsável, Peso Bruto, Tara e Peso Líquido</strong>, sem os campos de teor que o rascunho citava.</p>
 </blockquote>
+<h2 id="para-que-serve">Para que serve</h2>
+<p>Onde se registra a <strong>pesagem do material</strong> que sai do estoque (separação para produção, consumo ou cliente) e da amostra do CQ, <strong>volume a volume</strong>: balança (tag), lacre, peso bruto, tara e peso líquido. A <strong>lista</strong> (filtros <strong>Código</strong>, <strong>Tipo</strong>, <strong>Período</strong>, <strong>Item de entrada</strong>, <strong>Lote fornecedor</strong>, <strong>Cód. Solicitação</strong>, <strong>Concluído</strong>) abre a <strong>pesagem</strong> (Dados do Lote, Dados da Solicitação e a grade <strong>Volumes</strong>, com <strong>DIVIDIR VOLUMES</strong>, <strong>AGRUPAR VOLUMES</strong> e <strong>FINALIZAR PESAGEM</strong>) e o <strong>volume</strong> (Tag Balança, lacre, pesos). A lista <strong>não tem botão Incluir</strong>: a pesagem nasce no <strong>Atendimento de Solicitação</strong>, quando o item tem a marca <strong>Obrigar Pesagem (Saída)</strong>. <strong>Situação da tela: parcial</strong> (lista, filtros, dividir, agrupar, finalizar sem peso, LOG, IMPRIMIR e Excel vistos; <strong>pesar o volume está Bloqueado no teste</strong>, porque nenhuma balança pode ser cadastrada, DV-EST-N-110).</p>
+<p><strong>Como era no legado</strong> <em>(do legado; a confirmar na versão nova)</em>:</p>
+<p>A <strong>Central de Pesagem</strong> é onde se registra a pesagem do material que sai do estoque (separação para produção, consumo ou cliente) e da amostra do CQ, <strong>volume a volume</strong>: balança (tag), lacre, peso bruto, tara e peso líquido. São três telas encadeadas: a <strong>lista</strong> (pesquisa), a <strong>pesagem</strong> (cabeçalho, grade de volumes, dividir e agrupar volumes, finalizar, etiqueta) e o <strong>volume</strong> (pesar de fato, com captura direta da balança ou digitação). A mesma central mostra também as pesagens de recebimento (rodada 8). <strong>A pesagem de um volume nunca foi feita em tela real: o formulário do volume dá erro de servidor (DV-EST-067)</strong>; o que está abaixo sobre pesar vem do código.</p>
+<h2 id="quem-usa-e-em-que-etapa-do-processo">Quem usa e em que etapa do processo</h2>
+<ul>
+<li><strong>Quem usa:</strong> o almoxarifado ou quem pesa (a confirmar com a área).</li>
+<li><strong>De onde o trabalho chega:</strong> do <strong>Atendimento de Solicitação</strong>, que gera as pesagens de separação dos itens que exigem pesagem; e do Recebimento (provisório).</li>
+<li><strong>Para onde o trabalho segue:</strong> a <strong>Separação de Material</strong> só confirma depois da pesagem concluída (a confirmar).</li>
+<li><strong>Segunda pessoa:</strong> o responsável é gravado; não há conferência por outra pessoa (do legado).</li>
+</ul>
+<p><strong>Segundo o manual do legado</strong> <em>(do legado; a confirmar na versão nova)</em>:</p>
+<p><strong>Quem usa</strong></p>
+<ul>
+<li>(a confirmar com a área)</li>
+<li>Quem pode abrir, incluir, alterar, excluir, imprimir e ver o histórico está em "Quem pode usar (permissões)", mais abaixo.</li>
+</ul>
+<p><strong>Em que etapa do processo entra</strong> (tela 15 do menu Estoque, módulo Estoque)</p>
+<ul>
+<li>A pesagem foi criada pelo Atendimento (separação), pelo Recebimento ou pela amostragem do CQ. A lista não tem botão Incluir.</li>
+<li>O usuário só vê pesagens de itens ligados a almoxarifados do grupo dele.</li>
+</ul>
+<p><strong>O que acontece depois (para onde o trabalho segue)</strong></p>
+<ul>
+<li><strong>Salvar o volume</strong> grava no volume o equipamento, o lacre, o peso bruto, a tara, o peso líquido, o usuário e a data. O banco soma os volumes no total pesado e baixa o saldo do volume do lote.</li>
+<li><strong>Finalizar pesagem</strong> marca a pesagem como concluída, grava usuário e data e, se o peso difere do atendido, ajusta a movimentação do atendimento. Ao concluir, o banco ainda <strong>reescreve a quantidade atendida</strong> da solicitação com o peso final.</li>
+<li>O próximo passo é a tela Separação de Material, que só confirma quando as pesagens estão concluídas.</li>
+</ul>
 <h2 id="cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</h2>
 <p>Tela <strong>testada em parte</strong> em 19/11/2026. O que segue foi visto na tela, salvo onde diz o contrário.</p>
 <ul>
@@ -220,10 +248,10 @@
 <p><strong>O que o robô ainda deve confirmar além dos prints:</strong> (1) assim que a categoria de balança for corrigida (DV-EST-N-110), cadastrar uma balança e refazer P06, P08, P11, P12 e P13; (2) a máscara dos pesos e a recusa do peso líquido negativo ao salvar; (3) o log de salvar o volume e de finalizar; (4) se a pesagem concluída libera a Separação de Material.</p></article>
   <nav class="anterior-proximo" aria-label="Anterior e próximo"><a class="ap ap-ant" href="separacao-de-material-passo-a-passo.html"><small>← Anterior</small><strong>Passo a passo · Separação de Material</strong></a><a class="ap ap-prox" href="central-de-pesagem-manual-do-usuario.html"><small>Próximo →</small><strong>Manual do usuário · Central de Pesagem</strong></a></nav>
 </main>
-  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</a></li><li><a href="#diferencas-em-relacao-ao-legado">Diferenças em relação ao legado</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li><li><a href="#prints-que-faltam">Prints que faltam</a></li></ul></nav>
+  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#para-que-serve">Para que serve</a></li><li><a href="#quem-usa-e-em-que-etapa-do-processo">Quem usa e em que etapa do processo</a></li><li><a href="#cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</a></li><li><a href="#diferencas-em-relacao-ao-legado">Diferenças em relação ao legado</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li><li><a href="#prints-que-faltam">Prints que faltam</a></li></ul></nav>
 </div>
 <footer class="rodape">
-  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 10/12/2026</div>
+  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 11/12/2026</div>
   <div>Os documentos descrevem o sistema legado entregue pelo fornecedor, com todos os defeitos encontrados, inclusive os de acesso e segurança. Senhas, logins e endereços de servidor não são publicados.</div>
 </footer>
 <script src="../../../portal/portal.js"></script>
