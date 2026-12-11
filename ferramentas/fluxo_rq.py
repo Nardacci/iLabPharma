@@ -15,6 +15,7 @@ NOME = "Recebimento de material Quarentena"
 PAGINA = "fluxo-recebimento-quarentena.html"
 MANUAL = "versao-nova/fluxos/recebimento-quarentena-manual-e-passo-a-passo.md"
 EXEC = "versao-nova/fluxos/execucao/2026-12-10-recebimento-quarentena"
+EXEC2 = "versao-nova/fluxos/execucao/2026-12-10-recebimento-quarentena-rodada-2"
 IMG_DIR = "documentacao/img/fluxos/recebimento-quarentena"
 WORD = "versao-nova/fluxos/LabMedSys - Fluxo Recebimento de Material em Quarentena - Manual e Passo a Passo.docx"
 FLUXOGRAMA = "versao-nova/fluxos/recebimento-quarentena-ponta-a-ponta-fluxograma.png"
@@ -37,6 +38,15 @@ CSS = """
 .fx-tab{width:100%;border-collapse:collapse;font-size:.92rem;margin:.5rem 0 1rem}
 .fx-tab th,.fx-tab td{padding:.4rem .55rem;border-bottom:1px solid var(--borda,#d9dee6);text-align:left;vertical-align:top}
 """
+
+
+def _nome_img(i):
+    """Nome da captura no portal: as da rodada 2 levam o prefixo r2- (os nomes se repetem entre as rodadas)."""
+    return ("r2-" if "rodada-2" in i else "") + Path(i).name
+
+
+def _origem_img(hom, i):
+    return Path(hom) / EXEC2 / "evidencias" / Path(i).name if "rodada-2" in i else Path(hom) / EXEC / "evidencias" / Path(i).name
 
 
 def _ler(hom):
@@ -64,7 +74,7 @@ def _ler(hom):
         c = [x.strip() for x in linha.strip().strip("|").split("|")]
         m = re.match(r"(\d+) ·", c[0]) if c else None
         if m and len(c) >= 3:
-            res[int(m.group(1))] = c[2]
+            res[int(m.group(1))] = (c[3] if len(c) > 3 and c[3] else c[2])
     for x in telas:
         x["res"] = res.get(x["n"], "")
     return dict(pre=pre, telas=telas, texto=t)
@@ -86,7 +96,7 @@ def _classe(res, hoje):
 def ids(hom):
     """Todas as fichas de defeito citadas pelo fluxo (manual, resultado da execução, pedido de correção)."""
     achados = set()
-    for rel in (MANUAL, EXEC + "/resultado.md", "versao-nova/PEDIDO-DE-CORRECAO-FLUXO-RECEBIMENTO-QUARENTENA.md"):
+    for rel in (MANUAL, EXEC + "/resultado.md", EXEC2 + "/resultado.md", "versao-nova/PEDIDO-DE-CORRECAO-FLUXO-RECEBIMENTO-QUARENTENA.md"):
         p = Path(hom) / rel
         if p.exists():
             achados.update(ID.findall(p.read_text(encoding="utf-8")))
@@ -125,9 +135,9 @@ def gerar(hom, destino, cabecalho, rodape, fichas):
         shutil.copy2(fluxo, pasta / "fluxograma.png")
     for t in d["telas"]:
         for i in t["imgs"]:
-            src = Path(hom) / EXEC / "evidencias" / Path(i).name
+            src = _origem_img(hom, i)
             if src.exists():
-                shutil.copy2(src, pasta / src.name)
+                shutil.copy2(src, pasta / _nome_img(i))
     word = ""
     w = Path(hom) / WORD
     if w.exists():
@@ -146,7 +156,7 @@ def gerar(hom, destino, cabecalho, rodape, fichas):
             corpo.append(f'<h2 class="fx-fase">{E(fase)}</h2>')
         lig = ", ".join(f'<a href="erros-novo/{i.lower()}.html">{i}</a>' + (f' ({E(fichas[i]["grav"])})' if i in fichas else "") for i in dict.fromkeys(ID.findall(t["c"]["Ficha"])))
         outras = re.sub(r"DV-[A-Z]+-N-\d+(?: \([^)]*\))?(?:, )?", "", t["c"]["Ficha"]).strip(" ,") 
-        imgs = "".join(f'<p><img loading="lazy" src="{IMG_DIR}/{E(Path(i).name)}" alt="Captura: {E(Path(i).stem)}"></p>' for i in t["imgs"] if (pasta / Path(i).name).exists())
+        imgs = "".join(f'<p><img loading="lazy" src="{IMG_DIR}/{E(_nome_img(i))}" alt="Captura: {E(Path(i).stem)}"></p>' for i in t["imgs"] if (pasta / _nome_img(i)).exists())
         corpo.append(
             f'<details class="fx-tela fx-{cl}" id="tela-{t["n"]}"><summary><span class="fx-sel {cl}">{rot}</span>Tela {t["n"]} · {E(t["nome"])}'
             f'<small>{E(t["modulo"])} · {E(t["quem"])}</small></summary><div class="fx-in">'
@@ -171,7 +181,7 @@ def gerar(hom, destino, cabecalho, rodape, fichas):
             out.append("<tr>" + "".join(f"<{tag}>{E(c)}</{tag}>" for c in cel) + "</tr>")
         return "".join(out) + "</table>"
     resumo = (f'<p><b>{len(d["telas"])} telas:</b> {cont["trava"]} travam o fluxo, {cont["falha"]} com falhas, {cont["bloq"]} bloqueada no teste, {cont["nt"]} ainda não testadas e {cont["passa"]} funcionam '
-              f'(execução de 10/12/2026: 39 casos, 12 passaram, 22 falharam e 5 ficaram bloqueados).</p>')
+              f'(situação na rodada 2, de 10/12/2026: 44 casos, 15 passaram, 24 falharam e 5 ficaram bloqueados; na rodada 1 foram 39 casos, 12 passaram, 22 falharam e 5 bloqueados). A corrente ainda não fecha: nenhum lote chega a ficar disponível.</p>')
     img_fluxo = f'<p><img src="{IMG_DIR}/fluxograma.png" alt="Fluxograma do recebimento de material em quarentena" style="max-width:100%"></p>' if fluxo.exists() else ""
     conteudo = (f'<main class="fx" id="conteudo"><nav class="trilha" aria-label="Você está em"><a href="index.html">Início</a> › <a href="telas.html">Dev/QA</a> › <span>Fluxos</span></nav>'
                 f'<h1>Fluxo: {E(NOME)}</h1>'
