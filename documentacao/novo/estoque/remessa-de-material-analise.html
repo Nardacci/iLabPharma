@@ -45,6 +45,46 @@
 <blockquote>
 <p><strong>Testado parcialmente em 19/11/2026</strong> (rodada <code>execucao/2026-11-19-pista-c/</code>, com a conta de administrador). Tudo o que está abaixo <strong>sem</strong> a marca "do legado" foi visto na tela. O que depende de uma remessa gravada <strong>não foi possível testar</strong> e está marcado <strong>Bloqueado no teste</strong>, com o motivo. As marcas <strong>(código da tela)</strong> e <strong>(API nova)</strong> vêm do código da versão nova (foto de 17/11/2026) e não foram vistas funcionando; <strong>(do legado; a confirmar na versão nova)</strong> = manual do legado. <strong>Correções feitas em 19/11/2026 ao rascunho da nuvem:</strong> o rascunho dizia que o formulário era um esqueleto; ele <strong>abre completo</strong> (é a remessa comum do legado), mas <strong>as listas Origem, Local de Entrega, Almoxarifado, Transportadora e Evento abrem só com "SELECIONE"</strong>, e por isso <strong>nenhuma remessa chega a gravar</strong> (DV-EST-N-100). A guia GMM não aparece.</p>
 </blockquote>
+<h2 id="para-que-serve">Para que serve</h2>
+<p>Registra a <strong>saída de material de dentro da fábrica para fora</strong>: almoxarifado de origem, destinatário, motivo da saída (o "Evento"), transportadora e, linha a linha, item, lote e quantidade. No menu a entrada se chama <strong>Remessa de Material</strong>, a lista abre com o título <strong>"REMESSA DE MATERIAIS"</strong> e o formulário com <strong>"REMESSA DE MATERIAL"</strong>. A lista tem os filtros <strong>Cód. Remessa</strong>, <strong>Solic. Estoque</strong>, <strong>Período</strong>, <strong>Almoxarifado</strong> e <strong>Cliente</strong>, com PESQUISAR, LIMPAR, IMPRIMIR, EXCEL e <strong>Incluir</strong>. É o registro de distribuição de que a norma fala para o recolhimento (RDC 658/2022, arts. 346 e 347) (do legado; a confirmar). Ao finalizar, deveria gerar uma solicitação de estoque do tipo Cliente, que passa por Atendimento e Separação (do legado e da API nova; <strong>não foi possível testar</strong>, porque o formulário não grava). <strong>Situação da tela: parcial.</strong></p>
+<p><strong>Como era no legado</strong> <em>(do legado; a confirmar na versão nova)</em>:</p>
+<p>A <strong>Remessa de Material</strong> registra a saída de material de dentro da fábrica para fora: almoxarifado de origem, destinatário (local de entrega), motivo da saída (o "Evento"), transportadora e, linha a linha, item, lote e quantidade. É o registro de distribuição de que a norma fala para o recolhimento (RDC 658/2022, arts. 346 e 347). Ao finalizar, gera no próprio sistema uma solicitação de estoque do tipo Cliente, que passa por Atendimento e Separação; ao confirmar a carga (ou o embarque), grava a data de liberação e quem liberou. Usam o almoxarifado e a expedição (inferência; ponto para validar com a área), e a Garantia da Qualidade consulta para o recolhimento.</p>
+<p>A tela tem <strong>duas versões</strong>, escolhidas pelo parâmetro "Tipo de Remessa" dos Parâmetros do Estoque (remessa_lst.aspx.cs:28-38):</p>
+<ul>
+<li><strong>Remessa comum</strong> (<code>remessa_ed</code>): o lote de cada item é escolhido na própria remessa. É a versão que vem ligada, mas o Finalizar dela <strong>nunca terminou em teste</strong> (DV-EST-046).</li>
+<li><strong>Remessa por guia, "GMM"</strong> (<code>remessa_gmm_ed</code>): gera-se uma guia (consignatário, centro de custo, local de entrega); a remessa leva só item e quantidade, e o lote sai no Atendimento e na Separação. Tem data e hora de embarque. Terminou e liberou o embarque em teste (rodada 10, 22/10/2026). A sigla GMM não está explicada no código (ponto para validar com a área).</li>
+</ul>
+<h2 id="quem-usa-e-em-que-etapa-do-processo">Quem usa e em que etapa do processo</h2>
+<ul>
+<li><strong>Quem usa:</strong> o almoxarifado e a expedição (a confirmar com a área); a Garantia da Qualidade consulta para o recolhimento.</li>
+<li><strong>De onde o trabalho chega:</strong> de uma venda ou saída para terceiros.</li>
+<li><strong>Para onde o trabalho segue:</strong> a solicitação de estoque gerada passa por <strong>Atendimento de Solicitação</strong> e <strong>Separação de Material</strong>; depois a carga ou o embarque é liberado.</li>
+<li><strong>Segunda pessoa:</strong> não há; a liberação grava a data e quem liberou (do legado).</li>
+</ul>
+<p><strong>Segundo o manual do legado</strong> <em>(do legado; a confirmar na versão nova)</em>:</p>
+<p><strong>Quem usa</strong></p>
+<ul>
+<li>O almoxarifado e a expedição, que montam e liberam a remessa (inferência pelo teor da tela; ponto para validar com a área).</li>
+<li>A Garantia da Qualidade e a Qualidade, que precisam consultar para o recolhimento (norma, arts. 346 e 347).</li>
+<li>Os módulos de Kits e Comercial geram remessas por conta própria (ver "Em que situação chega aqui").</li>
+<li>Quem pode abrir, incluir, alterar, excluir, imprimir e ver o histórico está em "Quem pode usar (permissões)", mais abaixo.</li>
+</ul>
+<p><strong>Em que etapa do processo entra</strong> (tela 24 do menu Estoque, módulo Estoque)</p>
+<ul>
+<li>Pelo menu, o usuário abre a lista e clica em Incluir para uma remessa nova.</li>
+<li>Pela <strong>Solicitação de Kits</strong>, que gera a guia e a remessa do kit (CT-EST-153 e 154; DV-EST-058). A remessa de kit nasce sem Origem e sem Responsável (22/10/2026, rodada 8).</li>
+<li>Pelo <strong>Comercial</strong>, que pode criar a remessa já finalizada ou gerá-la quando a separação de uma solicitação do Comercial é confirmada. Não testado.</li>
+<li>Para ter o que remeter, é preciso haver lote com saldo disponível fora da quarentena.</li>
+</ul>
+<p><strong>O que acontece depois (para onde o trabalho segue)</strong></p>
+<ul>
+<li><strong>Salvar remessa (nova):</strong> cria a remessa, sem solicitação ainda. A tela mostra "Inclusão realizada com sucesso!" e reabre a remessa para incluir os lotes.</li>
+<li><strong>Incluir lote:</strong> grava a linha (item, lote, quantidade, valor); o saldo ainda não é reservado.</li>
+<li><strong>Finalizar (comum):</strong> salva a remessa, cria uma solicitação do tipo Cliente com os lotes escolhidos e finaliza o atendimento dela, o que move o saldo do endereço de estoque para o endereço de separação. <strong>No teste esta etapa terminou em erro</strong> ("Erro ao gerar a solicitação do material!", DV-EST-046).</li>
+<li><strong>Finalizar (GMM):</strong> cria a solicitação de estoque da guia e para; o Estoque atende e separa depois.</li>
+<li><strong>Confirmar carga (comum) ou Confirmar embarque (GMM):</strong> grava a data de liberação, o responsável e, na GMM, a data e a hora do embarque. A remessa fica "Liberado = SIM" na lista.</li>
+<li>A saída definitiva do saldo vem da <strong>separação</strong> da solicitação, não do clique de confirmação. Ponto para validar.</li>
+</ul>
 <h2 id="cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</h2>
 <ul>
 <li><strong>DV-EST-N-100 (Alta):</strong> as listas Origem, Local de Entrega, Almoxarifado, Transportadora e Evento do formulário abrem só com "SELECIONE", e nenhuma remessa grava. Bloqueia Incluir, finalizar, Excluir, Ver log, IMPRIMIR e EXCEL (<strong>Bloqueado no teste</strong>). Responsável: desenvolvimento.</li>
@@ -199,10 +239,10 @@
 <p><strong>O que o robô ainda deve confirmar além dos prints:</strong> (1) a guia GMM e o Tipo de Remessa; (2) as recusas do formulário com os campos preenchidos; (3) a justificativa obrigatória na exclusão; (4) o log por nome de usuário; (5) se a remessa gera a solicitação de estoque ("Erro ao gerar a solicitação do material!" do legado, DV-EST-046) e a confirmação da carga; (6) o efeito dos filtros Almoxarifado e Cliente com remessas gravadas; (7) o lote RC260101 está em quarentena (Disponível 0): para a remessa vai ser preciso um lote disponível.</p></article>
   <nav class="anterior-proximo" aria-label="Anterior e próximo"><a class="ap ap-ant" href="entrada-de-material-producao-passo-a-passo.html"><small>← Anterior</small><strong>Passo a passo · Entrada de Material - Produção</strong></a><a class="ap ap-prox" href="remessa-de-material-manual-do-usuario.html"><small>Próximo →</small><strong>Manual do usuário · Remessa de Material</strong></a></nav>
 </main>
-  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</a></li><li><a href="#diferencas-em-relacao-ao-legado">Diferenças em relação ao legado</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li><li><a href="#prints-que-faltam">Prints que faltam</a></li></ul></nav>
+  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#para-que-serve">Para que serve</a></li><li><a href="#quem-usa-e-em-que-etapa-do-processo">Quem usa e em que etapa do processo</a></li><li><a href="#cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</a></li><li><a href="#diferencas-em-relacao-ao-legado">Diferenças em relação ao legado</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li><li><a href="#prints-que-faltam">Prints que faltam</a></li></ul></nav>
 </div>
 <footer class="rodape">
-  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 10/12/2026</div>
+  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 11/12/2026</div>
   <div>Os documentos descrevem o sistema legado entregue pelo fornecedor, com todos os defeitos encontrados, inclusive os de acesso e segurança. Senhas, logins e endereços de servidor não são publicados.</div>
 </footer>
 <script src="../../../portal/portal.js"></script>

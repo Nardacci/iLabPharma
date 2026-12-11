@@ -45,6 +45,36 @@
 <blockquote>
 <p><strong>Testado parcialmente em 19/11/2026</strong> (rodada <code>execucao/2026-11-19-pista-b/</code>, com a conta de administrador). Tudo o que está abaixo <strong>sem</strong> a marca "do legado" foi visto na tela. O que não foi possível testar está marcado <strong>Bloqueado no teste</strong>, com o motivo. A marca <strong>(API nova)</strong> = código do servidor, foto de 17/11/2026, ainda não visto na tela; <strong>(do legado; a confirmar na versão nova)</strong> = manual do legado. <strong>Correções feitas em 19/11/2026 ao rascunho da nuvem:</strong> (1) a <strong>Justificativa só existe depois de confirmar</strong> a separação (o rascunho a punha na confirmação); (2) a coluna da lista é <strong>"Centro de Custo/Cliente"</strong>, não "Solicitante"; (3) o botão <strong>LISTA DE SEPARAÇÃO</strong> existe e gera o PDF da separação; (4) a mensagem "Informe até 10 caracteres no campo Solicitação." <strong>nunca aparece</strong>, porque o campo só aceita 10 caracteres; (5) Produto e Lote Produção <strong>não aparecem</strong> para solicitação de consumo.</p>
 </blockquote>
+<h2 id="para-que-serve">Para que serve</h2>
+<p>O <strong>segundo passo depois do Atendimento</strong>: o almoxarifado confirma que o material levado ao endereço de separação foi, de fato, <strong>separado e entregue</strong> a quem pediu. A lista tem os filtros <strong>Solicitação</strong> (até 10 caracteres), <strong>Data de Separação</strong>, <strong>Data da Solicitação</strong> e <strong>Situação</strong> (TODAS, SEPARADO, PENDENTE) e abre a <strong>LISTA DE SEPARAÇÃO</strong> da solicitação, com os itens e os botões <strong>CONFIRMAR SEPARAÇÃO</strong> (ou <strong>CANCELAR SEPARAÇÃO</strong>, com o quadro <strong>Justificativa</strong>, depois de confirmada). Ao confirmar, o sistema lança a <strong>saída</strong> do material (movimentação "SAÍDA POR CENTRO DE CUSTO") e a solicitação passa a <strong>SEPARADO</strong> na lista e <strong>FINALIZADA</strong> no formulário; ao cancelar, a saída é apagada e a solicitação volta a <strong>PENDENTE</strong> na lista e <strong>ATENDIDA</strong> no formulário. Se o item obriga pesagem e a pesagem não foi concluída, a confirmação é recusada. <strong>Situação da tela: parcial</strong> (confirmar, cancelar, LOG, imprimir e recusas vistos; perfil sem permissão e amostra do CQ <strong>Bloqueados no teste</strong>).</p>
+<p><strong>Como era no legado</strong> <em>(do legado; a confirmar na versão nova)</em>:</p>
+<p>A <strong>Separação de Material</strong> é o segundo passo depois do Atendimento: o Almoxarifado confirma que o material levado ao endereço de separação foi, de fato, separado e entregue a quem pediu. Ao confirmar, o sistema dá a <strong>saída definitiva</strong> do material, marca a solicitação como "Finalizada" e, no pedido de Produção, devolve à Produção lotes, validades e quantidades separadas (dalSolicitacao.cs:1773-1840; separacao_ed.aspx.cs:195-206). Imprime a lista de separação e permite <strong>cancelar a separação confirmada</strong>, com justificativa. Na amostra do Controle da Qualidade (CQ), é o passo que <strong>desconta a amostra do estoque</strong>; a análise do lote só abre depois (CT-EST-201). Aparecem solicitações de produção, consumo, cliente (inclusive kit e remessa) e Análise Qualidade.</p>
+<h2 id="quem-usa-e-em-que-etapa-do-processo">Quem usa e em que etapa do processo</h2>
+<ul>
+<li><strong>Quem usa:</strong> o almoxarifado (a confirmar com a área).</li>
+<li><strong>De onde o trabalho chega:</strong> do <strong>Atendimento de Solicitação</strong> finalizado (e da Central de Pesagem, quando há pesagem).</li>
+<li><strong>Para onde o trabalho segue:</strong> o material sai do estoque de forma definitiva; no pedido da Produção, volta à Produção com lotes, validades e quantidades (do legado; a confirmar). Na amostra do CQ, é o passo que desconta a amostra do estoque.</li>
+<li><strong>Segunda pessoa:</strong> não há (do legado).</li>
+</ul>
+<p><strong>Segundo o manual do legado</strong> <em>(do legado; a confirmar na versão nova)</em>:</p>
+<p><strong>Quem usa</strong></p>
+<ul>
+<li>O Almoxarifado.</li>
+<li>Aparecem aqui as solicitações de qualquer tipo que já passaram pelo Atendimento: produção, consumo, cliente (inclusive kit e remessa) e Análise Qualidade (amostra do CQ).</li>
+<li>Quem pode abrir, incluir, alterar, excluir, imprimir e ver o histórico está em "Quem pode usar (permissões)", mais abaixo.</li>
+</ul>
+<p><strong>Em que etapa do processo entra</strong> (tela 14 do menu Estoque, módulo Estoque)</p>
+<ul>
+<li>A solicitação tem data de atendimento: a lista só mostra o que já foi atendido.</li>
+<li>O usuário só vê solicitações de almoxarifados do grupo dele.</li>
+<li>A amostra do CQ chega com o lote já preenchido. Se a configuração "atendimento automático da amostra" estiver ligada, o atendimento é finalizado na hora. Em 12/10/2026 as amostras apareceram já atendidas e pendentes de separação (CT-EST-201), o que indica a configuração ligada nesse ambiente.</li>
+</ul>
+<p><strong>O que acontece depois (para onde o trabalho segue)</strong></p>
+<ul>
+<li><strong>Confirmar separação</strong> grava a saída do material, a data e o usuário da separação e leva a solicitação à situação <strong>Finalizada</strong>. Para pedido de Produção, com o módulo Produção ligado, devolve lote, validade e quantidade à Produção.</li>
+<li>Se a solicitação é de <strong>kit</strong>, e todas as solicitações do kit já foram atendidas, o sistema inclui os itens e os lotes na remessa do kit; se está ligada a uma remessa comum, inclui os lotes na remessa.</li>
+<li><strong>Cancelar separação</strong> apaga a saída, volta a solicitação para "Atendida" e tira da remessa os lotes do kit.</li>
+</ul>
 <h2 id="cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</h2>
 <p>Tela <strong>testada em parte</strong> em 19/11/2026. O que segue foi visto na tela, salvo onde diz o contrário.</p>
 <ul>
@@ -206,10 +236,10 @@
 <p><strong>O que o robô ainda deve confirmar além dos prints:</strong> (1) o efeito na coluna "Solic./Separação" com um item limpo (ponto para validar); (2) o reteste de DV-EST-N-071 e N-073 abrindo o Excel e o PDF; (3) o perfil sem permissão, criando o usuário e o perfil restrito; (4) a amostra do CQ, se houver solicitação.</p></article>
   <nav class="anterior-proximo" aria-label="Anterior e próximo"><a class="ap ap-ant" href="atendimento-de-solicitacao-passo-a-passo.html"><small>← Anterior</small><strong>Passo a passo · Atendimento de Solicitação</strong></a><a class="ap ap-prox" href="separacao-de-material-manual-do-usuario.html"><small>Próximo →</small><strong>Manual do usuário · Separação de Material</strong></a></nav>
 </main>
-  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</a></li><li><a href="#diferencas-em-relacao-ao-legado">Diferenças em relação ao legado</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li><li><a href="#prints-que-faltam">Prints que faltam</a></li></ul></nav>
+  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#para-que-serve">Para que serve</a></li><li><a href="#quem-usa-e-em-que-etapa-do-processo">Quem usa e em que etapa do processo</a></li><li><a href="#cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</a></li><li><a href="#diferencas-em-relacao-ao-legado">Diferenças em relação ao legado</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li><li><a href="#prints-que-faltam">Prints que faltam</a></li></ul></nav>
 </div>
 <footer class="rodape">
-  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 10/12/2026</div>
+  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 11/12/2026</div>
   <div>Os documentos descrevem o sistema legado entregue pelo fornecedor, com todos os defeitos encontrados, inclusive os de acesso e segurança. Senhas, logins e endereços de servidor não são publicados.</div>
 </footer>
 <script src="../../../portal/portal.js"></script>

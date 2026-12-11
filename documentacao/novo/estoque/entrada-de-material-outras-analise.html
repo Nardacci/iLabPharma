@@ -46,6 +46,36 @@
 <p><strong>Testado parcialmente em 19/11/2026</strong> (rodada <code>execucao/2026-11-19-pista-c/</code>, com a conta de administrador, 39 prints). Tudo o que está abaixo <strong>sem</strong> a marca "do legado" foi visto na tela, salvo onde diz <strong>(código da tela)</strong>, <strong>(API nova)</strong> ou <strong>Bloqueado no teste</strong>. <strong>Correções feitas em 19/11/2026 ao rascunho da nuvem:</strong> (1) a pergunta de finalizar é <strong>"Confirma a inclusão do registro?"</strong> e o sucesso é <strong>"Inclusão realizada com sucesso!"</strong> (o rascunho dizia que os textos não constavam do código; o legado dizia "do item" e "Movimentação gerada!"); (2) <strong>nenhuma janela de etiqueta abre ao finalizar</strong>: a etiqueta de volume só existe em Visualizar (o rascunho e o legado diziam que abriam ao gravar); (3) a mensagem <strong>"Tipo de Movimentação não foi informado!" aparece ao PESQUISAR sem escolher o tipo</strong>, e não ao gravar como o rascunho dizia; (4) a <strong>validade vencida é aceita</strong> (o rascunho pedia para conferir: DV-EST-N-037 repete); (5) a <strong>lista tem 10 linhas por página</strong> (legado: 15) e <strong>IMPRIMIR e EXCEL só aparecem depois de PESQUISAR</strong>; (6) a <strong>grade de endereços não tem Excluir</strong> (DV-EST-N-141); (7) o <strong>Fabricante vem desabilitado</strong> nos seis itens testados; (8) o <strong>Motivo escolhido não aparece ao Visualizar</strong> (DV-EST-N-140); (9) o mesmo lote entra de novo em outra entrada sem aviso (DV-EST-N-142).</p>
 <p><strong>Atenção, o menu não leva a esta tela.</strong> Em 19/11/2026 o item <strong>Estoque &gt; Entrada de Material - Outras</strong> abre a página provisória "Devolução de material" (sem filtro, sem lista e sem botões), e não o título "ENTRADA DE MATERIAL - OUTRAS". A tela real existe, mas só abre quando a rota dela é digitada direto no navegador, depois do endereço do sistema: <code>/estoque/estoque/entrada-material-outras</code>. Nenhum usuário chega a ela pelo menu (DV-EST-N-081, Alta; <strong>reteste de 19/11/2026: repete</strong>; a Entrada de Material - Produção tem o mesmo problema; causa provável pelo código: a tabela de navegação aponta este item do menu para a rota provisória da Devolução; inferência, a confirmar com o desenvolvimento). <strong>Todos os passos abaixo valem para a tela aberta pela rota direta.</strong></p>
 </blockquote>
+<h2 id="para-que-serve">Para que serve</h2>
+<p>Registra a <strong>entrada no estoque de material que não vem de compra</strong> (sem nota fiscal e sem recebimento), nem é devolução nem produto acabado: amostra, doação, transferência de outra unidade, ajuste de implantação. O formulário <strong>não pede a origem</strong> do material (visto: não há campo de fornecedor, nota ou pedido). A lista tem <strong>Código</strong>, <strong>Período</strong> e <strong>Tipo de Movimentação</strong>, com PESQUISAR, LIMPAR e <strong>Incluir</strong> (e, depois de pesquisar, IMPRIMIR e EXCEL). O formulário tem <strong>Dados do Registro</strong>, <strong>Itens</strong> (item, custo, quantidade, fabricante, lote, validade, volumes), <strong>Endereços</strong> e <strong>Justificativa</strong>, e termina em <strong>FINALIZAR MOVIMENTAÇÃO</strong>. Foi o caminho que a homologação usou para criar <strong>lote em quarentena</strong> e saldo para as demais telas (ver o prompt dos robôs). <strong>Atenção:</strong> a validade vencida e o mesmo lote já existente são aceitos sem aviso (DV-EST-N-037 e N-142).</p>
+<p><strong>Como era no legado</strong> <em>(do legado; a confirmar na versão nova)</em>:</p>
+<p>A <strong>Entrada de Material - Outras</strong> registra a entrada no estoque de material que <strong>não vem de compra</strong> (sem nota fiscal e sem recebimento), nem é devolução nem produto acabado. O usuário informa item, lote, validade, fabricante, quantidade, custo, volumes e endereços, mais uma justificativa. Ao salvar, grava a movimentação, gera os volumes, abre a análise no Controle da Qualidade (CQ) para o item com controle de qualidade e imprime as etiquetas (entrada_material_ed.aspx.cs:316-331). Foi o caminho que a homologação usou para criar lote em quarentena enquanto o Endereçamento do recebimento não gravava (DV-EST-016; CT-EST-210). Usa o almoxarifado; a lista é a mesma da Devolução e da Entrada de Material - Produção, escolhida pelo parâmetro <code>dev</code>.</p>
+<h2 id="quem-usa-e-em-que-etapa-do-processo">Quem usa e em que etapa do processo</h2>
+<ul>
+<li><strong>Quem usa:</strong> o almoxarifado, que lança a entrada e a endereça (a confirmar com a área).</li>
+<li><strong>De onde o trabalho chega:</strong> de material que não passa pelo Recebimento (amostra, doação, transferência, implantação). <strong>O sistema não pede a origem</strong> (visto no formulário), o que é ponto para a norma (RDC 658/2022, art. 155).</li>
+<li><strong>Para onde o trabalho segue (visto):</strong> o material entra no saldo do endereço escolhido. Item <strong>com</strong> controle de qualidade só oferece o local de quarentena, entra com <strong>Disponível 0</strong> e ganha número de análise do CQ (TA0044/26 para o lote RC260102 de T.MED-002); item <strong>sem</strong> controle entra <strong>disponível</strong> (lote RC260103 de T.REP-VENC: Disponível 10, Total 10). A análise <strong>não pôde ser conferida na tela do CQ</strong>, que ainda é provisória (Bloqueado no teste).</li>
+<li><strong>Segunda pessoa:</strong> não há; quem lança, endereça e justifica pode ser a mesma pessoa.</li>
+</ul>
+<p><strong>Segundo o manual do legado</strong> <em>(do legado; a confirmar na versão nova)</em>:</p>
+<p><strong>Quem usa</strong></p>
+<ul>
+<li>O almoxarifado, que lança a entrada e a endereça.</li>
+<li>O Controle da Qualidade recebe a análise aberta quando o item tem controle de qualidade.</li>
+<li>Quem pode abrir, incluir, alterar, excluir, imprimir e ver o histórico está em "Quem pode usar (permissões)", mais abaixo.</li>
+</ul>
+<p><strong>Em que etapa do processo entra</strong> (tela 20 do menu Estoque, módulo Estoque)</p>
+<ul>
+<li>Entra material que não passa pelo Recebimento de Material: amostra, doação, transferência de outra unidade, ajuste de implantação e outros casos. <strong>O sistema não pede a origem</strong>: não há fornecedor, nota fiscal nem pedido. Ponto para validar com a área quando se usa e quem pode usar (RDC 658/2022, art. 155: o recebimento deve ser verificado contra o pedido).</li>
+<li>O item está cadastrado e há endereço livre compatível com ele.</li>
+<li>A lista traz as movimentações de entrada dos tipos permitidos nesta tela, dos almoxarifados do grupo do usuário.</li>
+</ul>
+<p><strong>O que acontece depois (para onde o trabalho segue)</strong></p>
+<ul>
+<li>O material entra no saldo dos endereços escolhidos; para item com controle de qualidade, o código oferece só locais de quarentena (e, para item sem controle de qualidade, só locais comuns), abre a análise no CQ e o lote fica em quarentena. Para item <strong>sem</strong> controle de qualidade, o saldo entra como disponível (CT-EST-062, 22/10/2026).</li>
+<li>A tela abre a etiqueta de quarentena (se algum item tem controle de qualidade) e a etiqueta de volume em outras janelas, mostra "Movimentação gerada!" e volta para a lista.</li>
+<li>A partir daí o lote segue o fluxo da Quarentena e do CQ (fluxo <code>fluxos/devolucao-entrada-producao.md</code>).</li>
+</ul>
 <h2 id="cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</h2>
 <p>Tela <strong>testada em parte</strong> em 19/11/2026; o que segue foi visto na tela, salvo onde diz o contrário.</p>
 <ul>
@@ -244,10 +274,10 @@
 <p><strong>O que o robô ainda deve confirmar além dos prints:</strong> (1) a etiqueta à mão, fora do navegador automático; (2) a análise na tela do CQ quando ela deixar de ser provisória; (3) o perfil sem permissão; (4) se o Motivo é gravado e só não é mostrado (DV-EST-N-140).</p></article>
   <nav class="anterior-proximo" aria-label="Anterior e próximo"><a class="ap ap-ant" href="disponibilidade-do-lote-passo-a-passo.html"><small>← Anterior</small><strong>Passo a passo · Disponibilidade do Lote</strong></a><a class="ap ap-prox" href="entrada-de-material-outras-manual-do-usuario.html"><small>Próximo →</small><strong>Manual do usuário · Entrada de Material - Outras</strong></a></nav>
 </main>
-  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</a></li><li><a href="#diferencas-em-relacao-ao-legado">Diferenças em relação ao legado</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li><li><a href="#prints-que-faltam">Prints que faltam</a></li></ul></nav>
+  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#para-que-serve">Para que serve</a></li><li><a href="#quem-usa-e-em-que-etapa-do-processo">Quem usa e em que etapa do processo</a></li><li><a href="#cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</a></li><li><a href="#diferencas-em-relacao-ao-legado">Diferenças em relação ao legado</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li><li><a href="#prints-que-faltam">Prints que faltam</a></li></ul></nav>
 </div>
 <footer class="rodape">
-  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 10/12/2026</div>
+  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 11/12/2026</div>
   <div>Os documentos descrevem o sistema legado entregue pelo fornecedor, com todos os defeitos encontrados, inclusive os de acesso e segurança. Senhas, logins e endereços de servidor não são publicados.</div>
 </footer>
 <script src="../../../portal/portal.js"></script>

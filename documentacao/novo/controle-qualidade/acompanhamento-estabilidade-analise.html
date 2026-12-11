@@ -46,6 +46,33 @@
 <p><strong>Escrito pela nuvem sem teste; desenho da tela confirmado só pelo levantamento de 20/11/2026.</strong> Esta página é um rascunho: nenhum passo foi executado na versão nova e não há imagens. O que está como "visto" veio do levantamento do robô (abrir a tela e clicar em PESQUISAR sem filtro, sem gravar nada). O que vem do manual do legado vai marcado "(do legado; a confirmar na versão nova)"; o que vem do código da tela da versão nova (foto de 17/11/2026) vai marcado "(código da tela)". A pista de teste que vai executar este manual é a <strong>CQ-C</strong> (<code>homologacao/versao-nova/prompts/PROMPT-NOVO-CQ-PISTA-C.md</code>).</p>
 </blockquote>
 <p>Como ler este manual: Em 11/11/2026 a tela aparecia como <strong>provisória</strong> (cartão "Tela em integração"); em 20/11/2026 ela abre como tela <strong>real</strong>. Rota (depois do endereço do sistema): <code>/controle-qualidade/acompanhamento-estabilidade</code>. Entrada de menu "ACOMPANHAMENTO ESTABILIDADE", número 12 do levantamento (<code>execucao/2026-11-20-levantamento-menu-cq/menu.csv</code>).</p>
+<h2 id="para-que-serve">Para que serve</h2>
+<p>Na versão nova a tela fica no menu <strong>Regulatório</strong>. Em 11/11/2026 a tela aparecia como <strong>provisória</strong> (cartão "Tela em integração"); em 20/11/2026 ela abre como tela <strong>real</strong>.</p>
+<p><strong>Como era no legado</strong> <em>(do legado; a confirmar na versão nova)</em>:</p>
+<p>O <strong>Acompanhamento Estabilidade</strong> acompanha cada <strong>estudo de estabilidade</strong> aberto para um lote de produto acabado: mostra o produto, o lote, o tipo de estudo (acelerado, longa duração, acompanhamento ou prateleira), o tipo de análise e a <strong>evolução dos tempos</strong> (T0, T1, T2…). Em cada tempo, o botão <strong>Gerar Solicitação</strong> cria a solicitação de análise daquele ponto; quando o laudo sai, passa a <strong>Imprimir Laudo</strong>. O estudo pode ser <strong>interrompido</strong> com justificativa. Quem usa é quem acompanha os estudos de estabilidade no CQ (leitura da área). A tela <strong>não abre</strong> estudo (não tem Incluir): o estudo vem do Estoque. No alto da tela o sistema escreve "ACOMPANHAMENTO DA ESTABILIDADE".</p>
+<h2 id="quem-usa-e-em-que-etapa-do-processo">Quem usa e em que etapa do processo</h2>
+<p><em>(do legado; a confirmar na versão nova)</em></p>
+<p><strong>Quem usa</strong></p>
+<ul>
+<li>Quem acompanha os estudos de estabilidade no CQ (leitura da área; o sistema não diz quem).</li>
+<li>O Estoque, que abre o estudo (via API do CQ) e guarda a amostra de estabilidade.</li>
+<li>Quem pode abrir, incluir, alterar, excluir, imprimir e ver o histórico está em "Quem pode usar (permissões)", mais abaixo.</li>
+</ul>
+<p><strong>Em que etapa do processo entra</strong> (tela 4 do menu Tabelas de Apoio e Regulatório, módulo Controle da Qualidade)</p>
+<ul>
+<li>O estudo precisa existir. Ele nasce quando o Estoque registra a entrada de um lote de produto acabado marcado para estabilidade e o produto tem <strong>Regra Estabilidade</strong> (tela 03); sem regra, nada é aberto e nada avisa.</li>
+<li>Para gerar a solicitação de um tempo, o Estoque precisa ter o lote, o almoxarifado de estabilidade e a solicitação do T0, e o CQ precisa ter o motivo ligado ao almoxarifado (tela 02).</li>
+<li>A lista abre vazia; é preciso clicar em Pesquisar.</li>
+</ul>
+<p><strong>O que acontece depois (para onde o trabalho segue)</strong></p>
+<ul>
+<li>A tela não tem "Salvar". Há três gravações:</li>
+<li><strong>Gerar Solicitação (uma por tempo):</strong> cria a solicitação de análise em "Coleta pendente de programação", marcada como estabilidade, com o lote, a validade, a quantidade e os volumes do T0 e o motivo do almoxarifado de estabilidade; liga a solicitação ao tempo; grava a inclusão no histórico da solicitação; e liga as regras de análise escolhidas.</li>
+<li><strong>Interromper Estudo:</strong> passa o estudo para "Interrompido", com o usuário e a data, e escreve uma linha no histórico com a justificativa.</li>
+<li><strong>Imprimir Laudo:</strong> abre o laudo do tempo; não grava.</li>
+<li>O próximo passo da corrente é o fluxo normal de <strong>Programação de Amostragem</strong>, <strong>análise</strong> e <strong>laudo</strong> da solicitação gerada, e depois a tela <strong>Final de Estabilidade</strong>.</li>
+</ul>
+<p><em>Fonte: Resumo da tela e fluxo da tela (leitura do código e dos testes). O que for leitura da área precisa ser validado com a área.</em></p>
 <h2 id="cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</h2>
 <p>Nenhuma falha foi aberta ainda para esta tela na versão nova (ela só foi aberta e pesquisada). As falhas abaixo são <strong>do legado</strong> e precisam ser reconferidas na versão nova <em>(do legado; a confirmar na versão nova)</em>:</p>
 <ul>
@@ -250,10 +277,10 @@
 <figure><a href="../../img/controle-qualidade/pfb2-estab-03-entrada-producao-vazia.png" target="_blank" rel="noopener"><img src="../../img/controle-qualidade/pfb2-estab-03-entrada-producao-vazia.png" alt="PFB2-estab-03-entrada-producao-vazia" loading="lazy"></a><figcaption>PFB2-estab-03-entrada-producao-vazia · clique para ampliar</figcaption></figure></article>
   <nav class="anterior-proximo" aria-label="Anterior e próximo"><a class="ap ap-ant" href="regra-estabilidade-passo-a-passo.html"><small>← Anterior</small><strong>Passo a passo · Regra Estabilidade</strong></a><a class="ap ap-prox" href="acompanhamento-estabilidade-manual-do-usuario.html"><small>Próximo →</small><strong>Manual do usuário · Acompanhamento Estabilidade</strong></a></nav>
 </main>
-  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</a></li><li><a href="#diferencas-em-relacao-ao-legado">Diferenças em relação ao legado</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li><li><a href="#prints-que-faltam">Prints que faltam</a></li><li><a href="#o-que-foi-visto-na-tela-30-11-2026">O que foi visto na tela (30/11/2026)</a></li><li><a href="#verificado-em-07-12-2026-fechamento-b">Verificado em 07/12/2026 (fechamento B)</a></li><li><a href="#fechamento-b-rodada-2-07-12-2026-noite">Fechamento B, rodada 2 (07/12/2026, noite)</a></li></ul></nav>
+  <nav class="toc" aria-label="Nesta página"><div class="toc-titulo">Nesta página</div><ul><li><a href="#para-que-serve">Para que serve</a></li><li><a href="#quem-usa-e-em-que-etapa-do-processo">Quem usa e em que etapa do processo</a></li><li><a href="#cuidados-e-falhas-conhecidas">Cuidados e falhas conhecidas</a></li><li><a href="#diferencas-em-relacao-ao-legado">Diferenças em relação ao legado</a></li><li><a href="#pontos-para-validar-com-a-area">Pontos para validar com a área</a></li><li><a href="#prints-que-faltam">Prints que faltam</a></li><li><a href="#o-que-foi-visto-na-tela-30-11-2026">O que foi visto na tela (30/11/2026)</a></li><li><a href="#verificado-em-07-12-2026-fechamento-b">Verificado em 07/12/2026 (fechamento B)</a></li><li><a href="#fechamento-b-rodada-2-07-12-2026-noite">Fechamento B, rodada 2 (07/12/2026, noite)</a></li></ul></nav>
 </div>
 <footer class="rodape">
-  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 08/12/2026</div>
+  <div><strong>iLabMedSys</strong> · documentação da homologação do LabMedSys · atualizado em 11/12/2026</div>
   <div>Os documentos descrevem o sistema legado entregue pelo fornecedor, com todos os defeitos encontrados, inclusive os de acesso e segurança. Senhas, logins e endereços de servidor não são publicados.</div>
 </footer>
 <script src="../../../portal/portal.js"></script>
