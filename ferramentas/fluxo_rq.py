@@ -30,8 +30,9 @@ CSS = """
 .fx-falha{border-left:6px solid #b3261e}
 .fx-passa{border-left:6px solid #1b7f3b}
 .fx-bloq{border-left:6px solid #5b6472}
+.fx-nt{border-left:6px solid #8a94a6}
 .fx-sel{display:inline-block;padding:.05rem .55rem;border-radius:999px;color:#fff;font-size:.78rem;font-weight:700;margin-right:.4rem}
-.fx-sel.trava{background:#7a1020}.fx-sel.falha{background:#b3261e}.fx-sel.passa{background:#1b7f3b}.fx-sel.bloq{background:#5b6472}
+.fx-sel.trava{background:#7a1020}.fx-sel.falha{background:#b3261e}.fx-sel.passa{background:#1b7f3b}.fx-sel.bloq{background:#5b6472}.fx-sel.nt{background:#6b7a99}
 .fx-fase{margin:1.4rem 0 .3rem;font-size:1.2rem}
 .fx-tab{width:100%;border-collapse:collapse;font-size:.92rem;margin:.5rem 0 1rem}
 .fx-tab th,.fx-tab td{padding:.4rem .55rem;border-bottom:1px solid var(--borda,#d9dee6);text-align:left;vertical-align:top}
@@ -77,6 +78,8 @@ def _classe(res, hoje):
         return "passa", "Funciona"
     if r.startswith("bloq"):
         return "bloq", "Bloqueada no teste"
+    if r.startswith("não testad") or r.startswith("nao testad"):
+        return "nt", "Ainda não testada"
     return "falha", "Com falhas"
 
 
@@ -132,7 +135,7 @@ def gerar(hom, destino, cabecalho, rodape, fichas):
         dw.mkdir(parents=True, exist_ok=True)
         shutil.copy2(w, dw / w.name)
         word = f'<a class="botao" href="documentacao/arquivos/fluxos/{E(w.name.replace(" ", "%20"))}" download>⤓ Baixar em Word</a> '
-    cont = {"trava": 0, "falha": 0, "passa": 0, "bloq": 0}
+    cont = {"trava": 0, "falha": 0, "passa": 0, "bloq": 0, "nt": 0}
     corpo = []
     fase = None
     for t in d["telas"]:
@@ -167,7 +170,7 @@ def gerar(hom, destino, cabecalho, rodape, fichas):
             tag = "th" if k == 0 else "td"
             out.append("<tr>" + "".join(f"<{tag}>{E(c)}</{tag}>" for c in cel) + "</tr>")
         return "".join(out) + "</table>"
-    resumo = (f'<p><b>{len(d["telas"])} telas:</b> {cont["trava"]} travam o fluxo, {cont["falha"]} com falhas, {cont["bloq"]} bloqueada no teste e {cont["passa"]} funcionam '
+    resumo = (f'<p><b>{len(d["telas"])} telas:</b> {cont["trava"]} travam o fluxo, {cont["falha"]} com falhas, {cont["bloq"]} bloqueada no teste, {cont["nt"]} ainda não testadas e {cont["passa"]} funcionam '
               f'(execução de 10/12/2026: 39 casos, 12 passaram, 22 falharam e 5 ficaram bloqueados).</p>')
     img_fluxo = f'<p><img src="{IMG_DIR}/fluxograma.png" alt="Fluxograma do recebimento de material em quarentena" style="max-width:100%"></p>' if fluxo.exists() else ""
     conteudo = (f'<main class="fx" id="conteudo"><nav class="trilha" aria-label="Você está em"><a href="index.html">Início</a> › <a href="telas.html">Dev/QA</a> › <span>Fluxos</span></nav>'
