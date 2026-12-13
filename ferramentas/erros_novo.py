@@ -24,7 +24,7 @@ MODS = [("principal", "Principal", "1.principal", "PRI"), ("estoque", "Estoque",
 ORDEM = {"Crítica": 0, "Alta": 1, "Média": 2, "Baixa": 3, "A confirmar": 4}
 COR = {"Crítica": "#7a1020", "Alta": "#b3261e", "Média": "#b26a00", "Baixa": "#3f6aa0", "A confirmar": "#5b6472"}
 CAMPOS = ["Situação", "Tipo", "Tela", "Classe na versão nova", "Rodada"]
-SECOES = ("Passos para reproduzir", "Passos observados", "Esperado", "Obtido", "Impacto", "Onde ver o caso")
+SECOES = ("Passos para reproduzir", "Passos observados", "Esperado", "Obtido", "Impacto", "Onde ver o caso", "Cadeia de código")
 WORD = "LabMedSys - Defeitos Encontrados na Versao Nova.docx"
 CSS = """
 main.conteudo{max-width:1100px;margin:0 auto;padding:1.5rem 1.25rem}
