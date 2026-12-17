@@ -224,9 +224,18 @@ def bloco_classificacao(c):
             f'<p class="en-meta">Leitura da homologação, a confirmar com a Qualidade.</p></div>')
 
 
-def corpo_ficha(x, lig):
-    a = lig.get(x["id"])
-    ver = f'<p><a class="botao" href="../{a}#{x["id"].lower()}">Ver a tela do erro, com as evidências</a></p>' if a else ""
+def evidencias_html(x, ev):
+    """Capturas do erro dentro da própria página (sem botão extra). ev = {id: [(url a partir de erros-novo/, legenda)]}."""
+    imgs = ev.get(x["id"]) or []
+    if not imgs:
+        return '<p class="en-rot">Evidências</p><p>Sem captura de tela registrada para este erro.</p>'
+    return ('<p class="en-rot">Evidências (capturas da tela)</p><div class="er-evid">' + "".join(
+        f'<figure><a href="{E(u)}" target="_blank" rel="noopener"><img src="{E(u)}" alt="{E(l or "Captura da tela do erro " + x["id"])}" loading="lazy"></a>'
+        + (f"<figcaption>{E(l)}</figcaption>" if l else "") + "</figure>" for u, l in imgs) + "</div>")
+
+
+def corpo_ficha(x, lig, ev=None):
+    ver = ""
     meta = " · ".join(f"<b>{E(k)}:</b> {E(x['cab'][k])}" for k in CAMPOS if x["cab"].get(k))
     corpo = "".join(f'<p class="en-rot">{E(t)}</p>{md(c)}' for t, c in x["sec"])
     d = destaque_novo(CLASS.get(x["id"]))
@@ -239,7 +248,7 @@ def corpo_ficha(x, lig):
     rev = (f'<div class="en-rev-bloco" style="--cor:{REVCOR[ch]}"><b>Revalidação:</b> <span class="en-rev {css}">{E(rot)}</span>'
            + (f' (reteste de {E(data)})' if data else "")
            + ("" if ch != "corrigido" else " O erro continua listado, como registro do que foi encontrado e corrigido.") + '</div>')
-    return (f'{alerta}<p class="en-meta"><span class="en-grav" style="--cor:{COR[x["grav"]]}">{E(x["grav"])}</span> {meta}</p>{rev}{bloco_classificacao(CLASS.get(x["id"]))}{ver}{corpo}')
+    return (f'{alerta}<p class="en-meta"><span class="en-grav" style="--cor:{COR[x["grav"]]}">{E(x["grav"])}</span> {meta}</p>{rev}{bloco_classificacao(CLASS.get(x["id"]))}{ver}{corpo}{evidencias_html(x, ev or {})}')
 
 
 CLASS = {}
@@ -265,6 +274,20 @@ def pagina(hom, destino, erros, novo, cabecalho, rodape):
         word = f'<a class="botao" href="documentacao/arquivos/erros-novo/{WORD.replace(" ", "%20")}" download>⤓ Baixar em Word</a>'
     pasta = Path(destino) / "erros-novo"
     pasta.mkdir(exist_ok=True)
+    ev = {}
+    for (v, mid_), d_ in erros.items():
+        if v != "novo":
+            continue
+        for lista in list(d_["por_tela"].values()) + [d_["sem"]]:
+            for dd in lista:
+                if dd["id"] in ev:
+                    continue
+                itens = []
+                for i, (_a, leg) in enumerate(dd["evid"]):
+                    n = f'{dd["id"].lower()}-{i + 1}.png'
+                    if (Path(destino) / "documentacao/img" / mid_ / "erros" / n).exists():
+                        itens.append((f"../documentacao/img/{mid_}/erros/{n}", higiene.redigir(leg or "")))
+                ev[dd["id"]] = itens
     secs = []
     _ids_fluxo = fluxo_rq.ids_ou_vazio(hom)
     if _ids_fluxo:
@@ -289,7 +312,7 @@ def pagina(hom, destino, erros, novo, cabecalho, rodape):
         secs.append(f'<details class="en-mod" id="{mid}" open><summary>{E(nome)}<small>{len(itens)} erros · {E(resumo)}</small></summary><div class="en-corpo">{tab}</div></details>')
         for x in itens:
             c2 = (f'<main class="conteudo" id="conteudo"><p><a href="../erros-novo.html#{mid}">← Erros: {E(nome)}</a></p><h1>{E(x["id"])}: {E(x["titulo"])}</h1>'
-                  f'<p class="en-meta">Versão nova · {E(nome)}</p>{corpo_ficha(x, lig)}</main>')
+                  f'<p class="en-meta">Versão nova · {E(nome)}</p>{corpo_ficha(x, lig, ev)}</main>')
             (pasta / f'{x["id"].lower()}.html').write_text(
                 cabecalho(f'{x["id"]}: {x["titulo"]}', "../").replace("</head>", f"<style>{CSS}</style></head>") + c2 + rodape("../"), encoding="utf-8")
     corpo = (f'<main class="conteudo" id="conteudo">{TRILHA_N}<p><a href="erros-legado.html">Ver os erros do legado</a></p><h1>Erros encontrados na versão nova</h1>'
