@@ -60,11 +60,25 @@ main.conteudo{max-width:1100px;margin:0 auto;padding:1.5rem 1.25rem}
 .en-alerta{margin:.8rem 0;padding:.8rem 1rem;border-left:8px solid var(--cor);background:color-mix(in srgb,var(--cor) 10%,transparent);border-radius:8px;font-size:1.05rem}
 .en-alerta b{display:block;font-size:1.15rem;margin-bottom:.2rem}
 .en-aviso-topo{margin:1rem 0;padding:.8rem 1rem;border:2px solid #7c3aed;border-radius:10px;background:color-mix(in srgb,#7c3aed 7%,transparent)}
+.en-filtro{margin:.8rem 0;padding:.7rem 1rem;border:2px solid var(--cor);border-radius:10px;display:flex;flex-wrap:wrap;gap:.6rem;align-items:center}
+.en-filtro select{font-size:1rem;padding:.3rem .5rem;border-radius:6px;border:1px solid currentColor;background:transparent;color:inherit}
+main[data-ver="erro"] .en-tab tbody tr[data-rev="corrigido"]{display:none}
+main[data-so="1"] .en-tab tbody tr[data-nv=""]{display:none}
 .en-rev-bloco{margin:.6rem 0;padding:.5rem .8rem;border-left:5px solid var(--cor);border-radius:6px;background:color-mix(in srgb,var(--cor) 8%,transparent)}
 """
 JS = """
+var enMain=document.getElementById('conteudo');
+function enContar(){
+ var n=0;document.querySelectorAll('details.en-mod').forEach(function(d){
+  var v=0;d.querySelectorAll('tbody tr').forEach(function(r){if(r.offsetParent!==null)v++;});
+  var s=d.querySelector('summary small');var a=s.getAttribute('data-orig');if(a===null){a=s.textContent;s.setAttribute('data-orig',a);}
+  s.textContent=a+' · mostrando '+v;n+=v;});
+ var o=document.getElementById('en-ver-n');if(o)o.textContent='Linhas na tela: '+n+' (um erro do fluxo aparece também no seu módulo).';}
 document.querySelectorAll('[data-filtro]').forEach(function(b){b.addEventListener('click',function(){
- var so=b.getAttribute('data-filtro')==='1';document.querySelectorAll('.en-tab tbody tr').forEach(function(r){r.style.display=(so&&!r.getAttribute('data-nv'))?'none':'';});});});
+ enMain.setAttribute('data-so',b.getAttribute('data-filtro'));enContar();});});
+var enSel=document.getElementById('en-ver');
+if(enSel){enSel.addEventListener('change',function(){enMain.setAttribute('data-ver',enSel.value);enContar();});}
+enContar();
 document.querySelectorAll('[data-abrir]').forEach(function(b){b.addEventListener('click',function(){
  var v=b.getAttribute('data-abrir')==='1';document.querySelectorAll('details.en-mod').forEach(function(d){d.open=v;});});});
 """
@@ -294,7 +308,7 @@ def pagina(hom, destino, erros, novo, cabecalho, rodape):
         _it = sorted((x for _m, _n, _i in dados for x in _i if x["id"] in _ids_fluxo), key=lambda r: (ORDEM[r["grav"]], r["id"]))
         _c = {k: sum(1 for x in _it if x["grav"] == k) for k in ORDEM}
         _linhas = "".join(
-            f'<tr><td><a href="erros-novo/{x["id"].lower()}.html">{E(x["id"])}</a></td><td>{E(x["grav"])}</td><td>{E(x["cab"].get("Tela") or "—")}</td><td>{E(x["titulo"])}{_fechado(x)}</td><td>{selo_rev(x, {"Repete": "Erro"})}</td></tr>' for x in _it)
+            f'<tr data-rev="{revalidacao(x)[0]}"><td><a href="erros-novo/{x["id"].lower()}.html">{E(x["id"])}</a></td><td>{E(x["grav"])}</td><td>{E(x["cab"].get("Tela") or "—")}</td><td>{E(x["titulo"])}{_fechado(x)}</td><td>{selo_rev(x, {"Repete": "Erro"})}</td></tr>' for x in _it)
         secs.append(f'<details class="en-mod" id="fluxo-recebimento-quarentena" open><summary>Fluxo: {E(fluxo_rq.NOME)}<small>{len(_it)} erros · '
                     + ", ".join(f"{n} {k}" for k, n in _c.items() if n)
                     + f'</small></summary><div class="en-corpo"><p>Todos os erros que aparecem ao percorrer o fluxo do início ao fim, nos três módulos (Principal, Estoque e Controle da Qualidade). '
@@ -305,7 +319,7 @@ def pagina(hom, destino, erros, novo, cabecalho, rodape):
         def _linha(x):
             d = destaque_novo(CLASS.get(x["id"]))
             cls = f' class="nv-{d}"' if d else ""
-            return (f'<tr{cls} data-nv="{d}"><td><a href="erros-novo/{x["id"].lower()}.html">{E(x["id"])}</a></td><td>{E(x["grav"])}</td><td>{E(x["cab"].get("Tela") or "—")}</td>'
+            return (f'<tr{cls} data-nv="{d}" data-rev="{revalidacao(x)[0]}"><td><a href="erros-novo/{x["id"].lower()}.html">{E(x["id"])}</a></td><td>{E(x["grav"])}</td><td>{E(x["cab"].get("Tela") or "—")}</td>'
                     f'<td>{selo_novo(d)}{E(x["titulo"])}{_fechado(x)}</td><td>{selo_rev(x)}</td>{_celulas(CLASS.get(x["id"]))}</tr>')
         tab = ('<table class="en-tab"><thead><tr><th>Defeito</th><th>Gravidade</th><th>Tela</th><th>Título</th><th>Revalidação</th><th>Erro novo?</th><th>No legado?</th><th>Contraria a norma?</th></tr></thead><tbody>'
                + "".join(_linha(x) for x in itens) + "</tbody></table>")
@@ -315,13 +329,14 @@ def pagina(hom, destino, erros, novo, cabecalho, rodape):
                   f'<p class="en-meta">Versão nova · {E(nome)}</p>{corpo_ficha(x, lig, ev)}</main>')
             (pasta / f'{x["id"].lower()}.html').write_text(
                 cabecalho(f'{x["id"]}: {x["titulo"]}', "../").replace("</head>", f"<style>{CSS}</style></head>") + c2 + rodape("../"), encoding="utf-8")
-    corpo = (f'<main class="conteudo" id="conteudo">{TRILHA_N}<p><a href="erros-legado.html">Ver os erros do legado</a></p><h1>Erros encontrados na versão nova</h1>'
+    corpo = (f'<main class="conteudo" id="conteudo" data-ver="erro" data-so="0">{TRILHA_N}<p><a href="erros-legado.html">Ver os erros do legado</a></p><h1>Erros encontrados na versão nova</h1>'
              f'<p>Todos os erros encontrados nos testes de tela da versão nova (de 17/10 a 20/11/2026), módulo a módulo. O ambiente de teste só tem informação fictícia. Clique no defeito para ver o que fazer para reproduzir, o que era esperado, o que aconteceu e o impacto, e o botão para a tela do erro, com as evidências. Tela provisória (ainda por construir) não é erro.</p>'
              f'<p><b>{total} erros:</b> ' + ", ".join(f"{n} {k}" for k, n in tg.items() if n) + '.</p>'
              f'<div class="en-aviso-topo"><p><b>{n_reg + n_novo} erros que o legado não tinha</b> (destacados em cor nas listas): '
              f'<span class="en-nv reg">REGRESSÃO</span> {n_reg} (o legado funcionava) e <span class="en-nv novo">NOVO NA VERSÃO NOVA</span> {n_novo} (não existia no legado). '
              '<button class="botao" type="button" data-filtro="1">Mostrar só esses</button> <button class="botao" type="button" data-filtro="0">Mostrar todos</button></p>'
              '<p><b>Revalidação</b> (os erros corrigidos <u>não saem da lista</u>: ficam com a marca "Corrigido"): ' + ", ".join(f"{n} {r.lower()}" for k, r, _c in REV for n in [rv[k]] if n) + '.</p></div>'
+             f'<div class="en-filtro"><label for="en-ver"><b>Mostrar:</b></label> <select id="en-ver"><option value="erro" selected>Só os que ainda têm erro (padrão)</option><option value="todos">Todos, inclusive os corrigidos</option></select> <small>"Ainda têm erro" = repete, corrigido em partes, ainda não retestado ou não revalidado. {rv.get("corrigido", 0)} erros corrigidos ficam escondidos até você escolher "Todos".</small> <small id="en-ver-n"></small></div>'
              f'<div class="en-topo"><button class="botao" type="button" data-abrir="1">Abrir tudo</button><button class="botao" type="button" data-abrir="0">Fechar tudo</button>{word}</div>{"".join(secs)}</main>')
     (Path(destino) / "erros-novo.html").write_text(
         cabecalho("Erros encontrados na versão nova", "").replace("</head>", f"<style>{CSS}</style></head>") + corpo + rodape("").replace("</body>", f"<script>{JS}</script></body>"), encoding="utf-8")
