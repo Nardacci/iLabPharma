@@ -30,7 +30,7 @@ E = html.escape
 CSV_NOME = "portal-equivalencia-telas.csv"
 CAMPOS = ["versao", "modulo", "texto_do_defeito", "tela_do_inventario", "revisado", "origem"]
 PASTAS_NOVO = {"principal": "1.principal", "estoque": "3.estoque", "controle-qualidade": "4.controle_qualidade",
-               "garantia-qualidade": "5.garantia_qualidade", "controle-documentos": "6.controle_documento"}
+               "garantia-qualidade": "5.garantia_qualidade", "controle-documentos": "6.controle_documento", "ope": "9.ope"}
 COR_GRAV = {"Crítica": "#7a1020", "Alta": "#b3261e", "Média": "#b26a00", "Baixa": "#3f6aa0"}
 ORDEM_GRAV = {"Crítica": 0, "Alta": 1, "Média": 2, "Baixa": 3}
 
