@@ -481,7 +481,7 @@ ROTA_TEXTOS = {
 }
 
 PASTAS_NOVO = {"principal": "1.principal", "estoque": "3.estoque", "controle-qualidade": "4.controle_qualidade",
-               "garantia-qualidade": "5.garantia_qualidade", "controle-documentos": "6.controle_documento"}
+               "garantia-qualidade": "5.garantia_qualidade", "controle-documentos": "6.controle_documento", "ope": "9.ope"}
 # nome no mapa de telas -> nome no inventário do legado (quando o slug não bate)
 ALIAS_MAPA = {
     ("estoque", "grupo de itens"): "Grupo do Item", ("estoque", "subgrupo de itens"): "Subgrupo do Item",
